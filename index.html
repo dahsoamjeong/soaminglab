@@ -279,7 +279,7 @@
   <div class="wrap hero-text">
     <h1>Movement<span class="red">.</span><br>Writing<span class="red">.</span><br>Wellness<span class="red">.</span></h1>
     <p class="tagline">Move to Find Yourself</p>
-    <p>소밍랩 · 정다솜 Soaming</p>
+    <p>소밍랩 · 정다솜 Soaming · English Barre Classes</p>
   </div>
   <button class="sound" id="soundBtn">SOUND ON</button>
 </section>
@@ -342,7 +342,8 @@
 
     <div class="program-head classes"><span>When</span><span>Class</span><span>About</span></div>
     <ul class="program-list classes">
-      <li class="reveal"><span class="no">2026</span><h3 data-ko="'움직임 끝에 만나는 나' in 제주<span class=&quot;sub&quot;>몸을 움직이고 올해의 나를 돌아보는 시간</span>">Meet Yourself Through Movement in Jeju<span class="sub">Move your body, then look back on your year</span></h3><p data-ko="제주에 있는 웰니스 공간인 에가톳 라이브러리에서 바레 움직임으로 몸을 충분히 깨운 뒤, 올해 나는 어떤 생각과 감정으로 지내왔는지 회고해보는 시간을 가져요.">At Egattoc Library, a wellness space in Jeju, we wake the body up with barre, then take time to look back on the thoughts and feelings that carried us through the year.</p></li>
+      <li class="reveal"><span class="no">2026</span><h3 data-ko="송일초등학교 교원역량강화 연수 '교실바레'<span class=&quot;sub&quot;>선생님을 위한 바레 연수</span>">Classroom Barre at Songil Elementary School<span class="sub">A barre workshop for teachers</span></h3><p data-ko="송일초등학교 선생님들을 위한 교원역량강화 연수예요. 하루 종일 서 있고 앉아 있느라 지친 몸을 바레 움직임으로 풀어보고, 교실에서도 아이들과 함께 해볼 수 있는 동작을 나눴어요.">A professional development workshop for the teachers at Songil Elementary School. We used barre to loosen up bodies worn out from long days on their feet, and shared simple moves they can try with their students in the classroom.</p></li>
+      <li class="reveal"><span class="no">2026</span><h3 data-ko="'움직임 끝에 만나는 나' in 제주<span class=&quot;sub&quot;>몸을 움직이고 올해의 나를 돌아보는 시간</span>">Meet Yourself Through Movement in Jeju<span class="sub">Move your body, then look back on your year</span></h3><p data-ko="제주에 있는 웰니스 공간인 에가톳 라이브러리에서 바레 움직임으로 몸을 충분히 깨운 뒤, 올해 나는 어떤 생각과 감정으로 지내왔는지 회고해보는 시간을 가졌어요.">At Egattoc Library, a wellness space in Jeju, we woke the body up with barre, then took time to look back on the thoughts and feelings that carried us through the year.</p></li>
       <li class="reveal"><span class="no">2026</span><h3 data-ko="'움직임 끝에 만나는 나' in 판교<span class=&quot;sub&quot;>FEEL · MOVE · REFLECT</span>">Meet Yourself Through Movement in Pangyo<span class="sub">FEEL · MOVE · REFLECT</span></h3><p data-ko="바레로 몸을 깨우기 전 나의 감정과 감각을 돌아보고, 바레 후에 감정과 감각이 어떻게 달라졌는지 확인해요. 판교 요가 스튜디오 에이와에 직접 제안해 콘치웨어, 크라이치즈버거와도 함께 협업해 클래스를 기획하고 운영했어요.">Before barre, we check in with how we feel, in body and mind. After class, we notice what’s changed. I pitched the class to AYWA, a yoga studio in Pangyo, then planned and ran it together with Conch and Crycheeseburger.</p></li>
       <li class="reveal"><span class="no">2026</span><h3 data-ko="외국인과 함께한 바레 클래스">Barre for the International Community</h3><p data-ko="한국에 사는 외국인들이 모여 영어로 바레 수업을 듣고, 이어서 함께 식사하며 네트워킹하는 자리였어요. 추석 연휴 직전, 고향을 떠나 한국에서 지내는 사람들이 새로운 친구를 만나는 시간이 됐어요.">A barre class in English for internationals living in Korea, followed by dinner and some mingling. It was right before Chuseok, so for a lot of people far from home, it was a nice way to make new friends.</p></li>
       <li class="reveal"><span class="no">2026</span><h3 data-ko="바레 원데이 클래스">Barre One-Day Class</h3><p data-ko="8명이 함께한 소규모 클래스예요. 인원이 적어 한 사람씩 자세를 봐드리며, 바레를 처음 접하는 분도 편하게 따라올 수 있었어요.">A small group of eight. With so few people, I could work with everyone on their form, so even total beginners felt comfortable.</p></li>
@@ -493,6 +494,7 @@
   // 사진첩: 클래스별 묶음. cover(포스터)가 표지가 되고, 누르면 photos가 앨범처럼 넘겨져요. cover가 없으면 첫 번째 사진이 표지예요
   // 사진·포스터는 assets/gallery 폴더에 넣고 파일명을 추가하세요. photos가 비어 있으면 포스터만 보여주고 '사진 곧 공개'로 표시돼요
   const ALBUMS = [
+    { title: "Classroom Barre at Songil Elementary School", ko: "송일초등학교 교원연수 '교실바레'", cover: "poster-songil.jpg", photos: [] },
     { title: "Meet Yourself Through Movement in Jeju", ko: "움직임 끝에 만나는 나 in 제주", cover: "poster-jeju.jpg", photos: [] },
     { title: "AYWA x Conch x Crycheeseburger", ko: "AYWA x Conch x Crycheeseburger", cover: "poster-aywa.jpg", photos: ["photo19.jpg", "photo28.jpg", "photo27.jpg", "photo21.jpg", "photo22.jpg", "photo18.jpg"] },
     { title: "Barre for the International Community", ko: "외국인과 함께한 바레 클래스", cover: "poster-international.jpg", photos: ["photo11.jpg", "photo10.jpg", "photo08.jpg", "photo09.jpg", "photo26.jpg", "photo12.jpg"] },
