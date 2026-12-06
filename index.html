@@ -461,7 +461,7 @@
   const t = (en, ko) => lang === "ko" ? ko : en;
 
   // 포트폴리오 영상: assets/portfolio 폴더에 영상을 넣고 파일명을 추가하세요. 비어 있으면 빈 칸으로 보여요
-  const VIDEOS = ["video1.mp4", "video2.mp4", "video3.mp4"];
+  const VIDEOS = ["video1.mp4", "video2.mp4", "video3.mp4", "video4.mp4"];
 
   document.getElementById("videos").innerHTML = VIDEOS.length
     ? VIDEOS.map(f => `<video src="assets/portfolio/${f}" poster="assets/portfolio/${f.replace(".mp4", ".jpg")}" controls playsinline preload="metadata"></video>`).join("")
