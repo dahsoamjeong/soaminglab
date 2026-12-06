@@ -137,6 +137,9 @@
   .film { background: var(--black); color: var(--white); }
   .film h2 { margin-bottom: 56px; }
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .videos { align-items: end; }
+  .videos figure { margin: 0; }
+  .videos figcaption { margin-bottom: 12px; font-size: .95rem; font-weight: 700; line-height: 1.35; }
   .videos video, .videos .empty { width: 100%; aspect-ratio: 9/16; object-fit: cover; background: #1a1a1a; }
   .album { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 12px; margin-top: 72px; }
   @media (min-width: 900px) { .album { grid-template-columns: repeat(3, 1fr); gap: 40px 20px; } }
@@ -461,10 +464,11 @@
   const t = (en, ko) => lang === "ko" ? ko : en;
 
   // 포트폴리오 영상: assets/portfolio 폴더에 영상을 넣고 파일명을 추가하세요. 비어 있으면 빈 칸으로 보여요
-  const VIDEOS = ["video1.mp4", "video2.mp4", "video3.mp4", "video4.mp4"];
+  // 제목을 넣으려면 ["파일명", "제목"] 형태로 적으면 영상 위에 표시돼요
+  const VIDEOS = ["video1.mp4", "video2.mp4", "video3.mp4", ["video4.mp4", "soamingxaywaxconch"]];
 
   document.getElementById("videos").innerHTML = VIDEOS.length
-    ? VIDEOS.map(f => `<video src="assets/portfolio/${f}" poster="assets/portfolio/${f.replace(".mp4", ".jpg")}" controls playsinline preload="metadata"></video>`).join("")
+    ? VIDEOS.map(v => { const [f, t] = [].concat(v); return `<figure>${t ? `<figcaption>${t}</figcaption>` : ""}<video src="assets/portfolio/${f}" poster="assets/portfolio/${f.replace(".mp4", ".jpg")}" controls playsinline preload="metadata"></video></figure>`; }).join("")
     : '<div class="empty"></div>'.repeat(3);
 
   // 콘텐츠: assets/content 폴더에 표지 이미지를 넣고 한 줄씩 추가하세요. 적은 순서대로 보여요
