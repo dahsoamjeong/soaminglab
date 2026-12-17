@@ -7,6 +7,9 @@
 <meta name="description" content="소밍랩(SOAMING LAB)은 정다솜(Soaming)이 운영하는 웰니스 브랜드입니다. 회의실 의자와 물병만으로 기업 · 학교 · 브랜드를 찾아가 한국어와 영어로 맞춤형 운동 · 웰니스 프로그램을 진행합니다.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="alternate" hreflang="ko" href="https://soaminglab.com/">
+<link rel="alternate" hreflang="en" href="https://soaminglab.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://soaminglab.com/">
 <link rel="canonical" href="https://soaminglab.com/">
 <meta name="google-site-verification" content="V8mLhtEbZkqtvjnEEqjKYKhd7sU5TIieWy6SuCsQqv4" />
 <meta property="og:type" content="website">
@@ -65,6 +68,7 @@ nav .brand .logo{height:11px;width:auto;margin-top:5px}
 nav .links{display:flex;align-items:center;gap:20px}
 nav .links a{text-decoration:none;font-size:15px;color:var(--sub)}
 nav .links a:hover{color:var(--ink)}
+nav .links a.lang{font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 nav .links a.cta{color:#fff;background:var(--ink);padding:8px 16px;border-radius:999px;font-weight:600}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
@@ -278,7 +282,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
   .contact .rows{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-  nav .links a:not(.cta){display:none}
+  nav .links a:not(.cta):not(.lang){display:none}
   .reel{grid-template-columns:minmax(0,1fr)}
   .reel video{max-width:300px}
   .mrow,.body dl{grid-template-columns:minmax(0,1fr)}
@@ -301,7 +305,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
   <div class="wrap">
     <a class="brand" href="#top"><b>정다솜<span>.</span></b><img class="logo" src="assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124"></a>
     <div class="links">
-      <a href="#programs">프로그램</a><a href="#portfolio">포트폴리오</a><a href="#about">소개</a><a class="cta" href="#contact">문의하기</a>
+      <a href="#programs">프로그램</a><a href="#portfolio">포트폴리오</a><a href="#about">소개</a><a class="lang" href="en/" lang="en" hreflang="en">EN</a><a class="cta" href="#contact">문의하기</a>
     </div>
   </div>
 </nav>
