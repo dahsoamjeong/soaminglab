@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="assets/fonts/pretendard.css">
 
 <style>
-:root{color-scheme:light;--bg:light-dark(#fff,#121212);--ink:light-dark(#161616,#f2f2f2);--sub:light-dark(#6b6b6b,#a8a8a8);--line:light-dark(#e6e6e6,#2c2c2c);--soft:light-dark(#f6f6f6,#1c1c1c);--red:#e0574f;--redt:light-dark(#d9483f,#f08a82)}
+:root{color-scheme:light;--bg:light-dark(#fff,#121212);--ink:light-dark(#161616,#f2f2f2);--sub:light-dark(#6b6b6b,#a8a8a8);--line:light-dark(#e6e6e6,#2c2c2c);--soft:light-dark(#f6f6f6,#1c1c1c);--red:#e0574f;--redt:light-dark(#c9372f,#f08a82);--redb:#d64038}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -60,20 +60,20 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 nav .brand{margin-right:auto;text-decoration:none;line-height:1.1}
-nav .brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
-nav .brand b span{color:var(--red)}
-nav .brand .logo{height:11px;width:auto;margin-top:5px}
+nav .brand .logo{display:block;height:17px;width:auto}
+nav .brand b{display:block;margin-top:5px;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:0}
 .clogo{height:22px;width:auto;margin-top:44px}
 nav .links{display:flex;align-items:center;gap:20px}
 nav .links a{text-decoration:none;font-size:15px;color:var(--sub)}
 nav .links a:hover{color:var(--ink)}
 nav .links a.lang{font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
-nav .links a.cta{color:#fff;background:var(--red);padding:8px 16px;border-radius:999px;font-weight:600}
+nav .links a.cta{color:#fff;background:var(--redb);padding:8px 16px;border-radius:999px;font-weight:600}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:end;padding-top:clamp(40px,6vw,80px)}
-.hero h1{font-size:clamp(64px,11vw,132px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.hero h1{font-size:clamp(40px,6.6vw,88px);font-weight:800;letter-spacing:-.04em;line-height:.95;white-space:nowrap}
+.hero .who{margin-top:14px;font-size:clamp(16px,1.7vw,19px);font-weight:700}
 .hero h1 span{color:var(--red)}
 .hero .role{margin-top:20px;font-size:clamp(16px,1.6vw,18px);font-weight:600;line-height:1.45}
 .hero .role .en{margin-left:8px;font-size:13px;font-weight:600;color:var(--redt);letter-spacing:.02em}
@@ -99,7 +99,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offse
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .btn.p{background:var(--ink);color:var(--bg)}
-.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn.r{background:var(--redb);border-color:var(--redb);color:#fff}
 
 /* section frame: title left, content right */
 .sec{border-top:1px solid var(--line);padding-block:clamp(56px,7vw,96px)}
@@ -288,6 +288,10 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
   .mrow,.body dl{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr)}
   .cards{grid-template-columns:minmax(0,1fr)}
+  .hero figure img{max-height:38vh}
+  /* mobile readability: no text under 14px, slightly looser lines */
+  body{line-height:1.65}
+  .hero .role .en,.shift .sm,.voices .bfrow small,.vnote,.glabel .q,summary .t .k,.body dt,.mrow .ml small,.flow li::before,.pics figcaption,.cert .lab,.cards .who,.info dt,.vbefore small,.clist .k,.ptitle,.partners .pg small,.figs span,.jobs .role,.tiles span,.contact .rows small,footer,nav .brand b,.flow small{font-size:14px!important}
 }
 @media print{
   nav,.btns,.reel video{display:none}
@@ -303,7 +307,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
 <body>
 <nav aria-label="섹션">
   <div class="wrap">
-    <a class="brand" href="#top"><b>정다솜<span>.</span></b><img class="logo" src="assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124"></a>
+    <a class="brand" href="#top"><img class="logo" src="assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124"><b>by 정다솜</b></a>
     <div class="links">
       <a href="#programs">프로그램</a><a href="#portfolio">포트폴리오</a><a href="#about">소개</a><a class="lang" href="en/" lang="en" hreflang="en">EN</a><a class="cta" href="#contact">문의하기</a>
     </div>
@@ -313,7 +317,8 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
 <header id="top">
   <div class="wrap hero">
     <div class="text">
-      <h1>정다솜<span>.</span></h1>
+      <h1>SOAMING LAB<span>.</span></h1>
+      <p class="who">대표 · 정다솜</p>
       <div class="shift"><span class="bf">지친 눈빛 · 뻐근한 몸 · 졸린 얼굴</span><span class="af">→ 수업이 끝나면 <em>눈빛이 달라져요</em></span><span class="sm">운동을 안 하던 사람도 끝까지 따라오게 만드는 수업이에요.</span></div>
       <p class="role">공간과 도구에 구애받지 않는 맞춤형 운동 코치 · 웰니스 프로그램 기획자</p>
       <p class="lead"><strong>외국계 기업과 대기업에서 커뮤니티를 만들던 기획자가, 이제 사람들에게 웰니스로 다시 에너지를 채워요.</strong> 회의실 의자와 물병 하나면 충분해요. 사무실, 교실, 모임 공간으로 찾아가 영어와 한국어로 진행해요.</p>
