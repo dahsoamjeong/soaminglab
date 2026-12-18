@@ -213,6 +213,21 @@ summary:hover .t b{color:var(--redt)}
 .vgrid figure{margin:0}
 .vgrid video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block;object-fit:cover}
 @media(max-width:860px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.albums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.albums button{all:unset;box-sizing:border-box;cursor:pointer;display:block}
+.albums img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;background:var(--soft);transition:opacity .2s}
+.albums button:hover img{opacity:.85}
+.albums button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.albums b{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.4}
+.albums span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+@media(max-width:860px){.albums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;line-height:1;padding:10px 14px;cursor:pointer}
+.lb .lbx{top:10px;right:10px}.lb .lbp{left:2px;top:50%;transform:translateY(-50%)}.lb .lbn{right:2px;top:50%;transform:translateY(-50%)}
+.lb button:focus{outline:none}.lb button:focus-visible{outline:2px solid rgba(255,255,255,.55);border-radius:10px}
+.lb p{position:absolute;left:16px;right:16px;bottom:22px;text-align:center;color:#ddd;font-size:14px}
 @media print{.vids{display:none}}
 .more .part+.part{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 /* partners */
@@ -304,7 +319,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
   .hero .btns{margin-bottom:48px}
   /* mobile readability: no text under 14px, slightly looser lines */
   body{line-height:1.65}
-  .hero .role .en,.shift .sm,.voices .bfrow small,.vnote,.glabel .q,summary .t .k,.body dt,.mrow .ml small,.flow li::before,.pics figcaption,.cert .lab,.cards .who,.info dt,.vbefore small,.clist .k,.ptitle,.partners .pg small,.figs span,.jobs .role,.tiles span,.contact .rows small,footer,nav .brand b,.flow small{font-size:14px!important}
+  .hero .role .en,.shift .sm,.voices .bfrow small,.vnote,.glabel .q,summary .t .k,.body dt,.mrow .ml small,.flow li::before,.pics figcaption,.cert .lab,.cards .who,.info dt,.vbefore small,.clist .k,.ptitle,.partners .pg small,.figs span,.jobs .role,.tiles span,.contact .rows small,footer,nav .brand b,.flow small,.albums span{font-size:14px!important}
 }
 @media(max-width:360px){nav .wrap{gap:10px}nav .links{gap:8px}nav .brand .logo{height:14px}nav .links a.cta{padding:7px 12px}.hero h1{font-size:34px!important}}
 @media print{
@@ -444,13 +459,13 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
         </div>
       </div>
 
-      <details class="more vids"><summary><span class="t"><b>More class videos</b><span>4 videos</span></span></summary>
-        <div class="body" style="max-width:none"><div class="vgrid">
+      <details class="more vids"><summary><span class="t"><b>More class photos &amp; videos</b><span>Photos by class · 4 videos</span></span></summary>
+        <div class="body" style="max-width:none"><h3>Photos by class <span class="muted" style="font-weight:400;font-size:14px">Tap to view</span></h3><div class="albums" id="albums"></div><h3 style="margin-top:28px">Class videos</h3><div class="vgrid">
           <figure><video src="../assets/portfolio/video4.mp4" poster="../assets/portfolio/video4.jpg" controls playsinline preload="none" aria-label="Class video 1"></video></figure>
           <figure><video src="../assets/portfolio/video1.mp4" poster="../assets/portfolio/video1.jpg" controls playsinline preload="none" aria-label="Class video 2"></video></figure>
           <figure><video src="../assets/portfolio/video2.mp4" poster="../assets/portfolio/video2.jpg" controls playsinline preload="none" aria-label="Class video 3"></video></figure>
           <figure><video src="../assets/portfolio/video3.mp4" poster="../assets/portfolio/video3.jpg" controls playsinline preload="none" aria-label="Class video 4"></video></figure>
-        </div></div></details>
+        </div></div></div></details>
 
       <details class="more"><summary><span class="t"><b>More</b><span>Fitness background · “Wait, You Teach Wellness Now?” Instagram series</span></span></summary>
         <div class="body" style="max-width:none">
@@ -537,6 +552,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
 </section>
 <footer><div class="wrap">© SOAMING LAB · Founder Soaming</div></footer>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Class photos"><button type="button" class="lbx" id="lbClose" aria-label="Close">×</button><button type="button" class="lbp" id="lbPrev" aria-label="Previous photo">‹</button><img id="lbImg" alt=""><button type="button" class="lbn" id="lbNext" aria-label="Next photo">›</button><p id="lbInfo"></p></div>
 <script src="../assets/v2/main-en.js" defer></script>
 </body>
 </html>

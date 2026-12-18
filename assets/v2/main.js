@@ -27,4 +27,22 @@ const all=()=>document.querySelectorAll("details");
 let opened=[];
 addEventListener("beforeprint",()=>{opened=[...all()].map(d=>d.open);all().forEach(d=>d.open=true)});
 addEventListener("afterprint",()=>{all().forEach((d,i)=>d.open=opened[i]??false)});
+{const G="assets/v2/gallery/";const PH=n=>"사진 "+n+"장";const ALBUMS=[{"t": "송일초등학교 교원연수 ‘교실바레’", "c": "photo33.jpg", "p": ["photo33.jpg", "photo30.jpg", "photo31.jpg", "photo32.jpg"]}, {"t": "‘움직임 끝에 만나는 나’ in 제주", "c": "poster-jeju.jpg", "p": ["poster-jeju.jpg", "jeju01.jpg", "jeju02.jpg", "jeju03.jpg", "jeju04.jpg", "jeju05.jpg", "jeju06.jpg", "jeju07.jpg", "jeju08.jpg", "jeju09.jpg", "jeju10.jpg"]}, {"t": "‘움직임 끝에 만나는 나’ in 판교", "c": "poster-aywa.jpg", "p": ["poster-aywa.jpg", "photo19.jpg", "photo28.jpg", "photo27.jpg", "photo21.jpg", "photo22.jpg", "photo18.jpg"]}, {"t": "외국인과 함께한 영어 그룹 운동", "c": "poster-international.jpg", "p": ["poster-international.jpg", "photo11.jpg", "photo10.jpg", "photo08.jpg", "photo09.jpg", "photo26.jpg", "photo12.jpg"]}, {"t": "한국인 대상 소규모 바레 클래스", "c": "photo02.jpg", "p": ["photo02.jpg", "photo01.jpg", "photo25.jpg", "photo03.jpg", "photo04.jpg", "photo05.jpg"]}];
+/* class photo albums: tap a cover, swipe through that class's photos */
+(()=>{const box=document.getElementById("albums"),lb=document.getElementById("lb");if(!box||!lb)return;
+const img=document.getElementById("lbImg"),info=document.getElementById("lbInfo");let cur=null,i=0,opener=null;
+const show=n=>{i=(n+cur.p.length)%cur.p.length;img.src=G+cur.p[i];img.alt=cur.t+" "+(i+1);info.textContent=cur.t+" · "+(i+1)+" / "+cur.p.length;const nx=new Image();nx.src=G+cur.p[(i+1)%cur.p.length];};
+const close=()=>{lb.hidden=true;document.body.style.overflow="";opener&&opener.focus();};
+ALBUMS.forEach(a=>{const b=document.createElement("button");b.type="button";
+b.innerHTML=`<img src="${G}${a.c}" alt="" loading="lazy" decoding="async"><b>${a.t}</b><span>${PH(a.p.length)}</span>`;
+b.addEventListener("click",()=>{cur=a;opener=b;show(0);lb.hidden=false;document.body.style.overflow="hidden";document.getElementById("lbClose").focus();});box.appendChild(b);});
+document.getElementById("lbClose").addEventListener("click",close);
+document.getElementById("lbPrev").addEventListener("click",()=>show(i-1));
+document.getElementById("lbNext").addEventListener("click",()=>show(i+1));
+lb.addEventListener("click",e=>{if(e.target===lb)close();});
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1);});
+let x=0;lb.addEventListener("touchstart",e=>{x=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)show(i+(d<0?1:-1));});
+})();
+}
 }

@@ -214,6 +214,21 @@ summary:hover .t b{color:var(--redt)}
 .vgrid figure{margin:0}
 .vgrid video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block;object-fit:cover}
 @media(max-width:860px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.albums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.albums button{all:unset;box-sizing:border-box;cursor:pointer;display:block}
+.albums img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;background:var(--soft);transition:opacity .2s}
+.albums button:hover img{opacity:.85}
+.albums button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+.albums b{display:block;margin-top:8px;font-size:14px;font-weight:600;line-height:1.4}
+.albums span{display:block;margin-top:2px;font-size:13px;color:var(--sub)}
+@media(max-width:860px){.albums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;line-height:1;padding:10px 14px;cursor:pointer}
+.lb .lbx{top:10px;right:10px}.lb .lbp{left:2px;top:50%;transform:translateY(-50%)}.lb .lbn{right:2px;top:50%;transform:translateY(-50%)}
+.lb button:focus{outline:none}.lb button:focus-visible{outline:2px solid rgba(255,255,255,.55);border-radius:10px}
+.lb p{position:absolute;left:16px;right:16px;bottom:22px;text-align:center;color:#ddd;font-size:14px}
 @media print{.vids{display:none}}
 .more .part+.part{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 /* partners */
@@ -305,7 +320,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
   .hero .btns{margin-bottom:48px}
   /* mobile readability: no text under 14px, slightly looser lines */
   body{line-height:1.65}
-  .hero .role .en,.shift .sm,.voices .bfrow small,.vnote,.glabel .q,summary .t .k,.body dt,.mrow .ml small,.flow li::before,.pics figcaption,.cert .lab,.cards .who,.info dt,.vbefore small,.clist .k,.ptitle,.partners .pg small,.figs span,.jobs .role,.tiles span,.contact .rows small,footer,nav .brand b,.flow small{font-size:14px!important}
+  .hero .role .en,.shift .sm,.voices .bfrow small,.vnote,.glabel .q,summary .t .k,.body dt,.mrow .ml small,.flow li::before,.pics figcaption,.cert .lab,.cards .who,.info dt,.vbefore small,.clist .k,.ptitle,.partners .pg small,.figs span,.jobs .role,.tiles span,.contact .rows small,footer,nav .brand b,.flow small,.albums span{font-size:14px!important}
 }
 @media(max-width:360px){nav .wrap{gap:10px}nav .links{gap:8px}nav .brand .logo{height:14px}nav .links a.cta{padding:7px 12px}.hero h1{font-size:34px!important}}
 @media print{
@@ -445,13 +460,13 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
         </div>
       </div>
 
-      <details class="more vids"><summary><span class="t"><b>수업 영상 더 보기</b><span>영상 4개</span></span></summary>
-        <div class="body" style="max-width:none"><div class="vgrid">
+      <details class="more vids"><summary><span class="t"><b>수업 영상 · 사진 더 보기</b><span>수업별 사진 · 영상 4개</span></span></summary>
+        <div class="body" style="max-width:none"><h3>수업별 사진 <span class="muted" style="font-weight:400;font-size:14px">누르면 크게 볼 수 있어요</span></h3><div class="albums" id="albums"></div><h3 style="margin-top:28px">수업 영상</h3><div class="vgrid">
           <figure><video src="assets/portfolio/video4.mp4" poster="assets/portfolio/video4.jpg" controls playsinline preload="none" aria-label="수업 영상 1"></video></figure>
           <figure><video src="assets/portfolio/video1.mp4" poster="assets/portfolio/video1.jpg" controls playsinline preload="none" aria-label="수업 영상 2"></video></figure>
           <figure><video src="assets/portfolio/video2.mp4" poster="assets/portfolio/video2.jpg" controls playsinline preload="none" aria-label="수업 영상 3"></video></figure>
           <figure><video src="assets/portfolio/video3.mp4" poster="assets/portfolio/video3.jpg" controls playsinline preload="none" aria-label="수업 영상 4"></video></figure>
-        </div></div></details>
+        </div></div></div></details>
 
       <details class="more"><summary><span class="t"><b>더 보기</b><span>운동 이력 · “웰니스 강사요?” 인스타그램 연재</span></span></summary>
         <div class="body" style="max-width:none">
@@ -538,6 +553,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
 </section>
 <footer><div class="wrap">© SOAMING LAB · 대표 정다솜</div></footer>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="수업 사진"><button type="button" class="lbx" id="lbClose" aria-label="닫기">×</button><button type="button" class="lbp" id="lbPrev" aria-label="이전 사진">‹</button><img id="lbImg" alt=""><button type="button" class="lbn" id="lbNext" aria-label="다음 사진">›</button><p id="lbInfo"></p></div>
 <script src="assets/v2/main.js" defer></script>
 </body>
 </html>
