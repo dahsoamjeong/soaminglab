@@ -60,6 +60,7 @@ nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,t
 nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 nav .brand{margin-right:auto;text-decoration:none;line-height:1.1}
 nav .brand .logo{display:block;height:17px;width:auto}
+.mbr{display:none}
 nav .brand b{display:block;margin-top:5px;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:0}
 .clogo{height:22px;width:auto;margin-top:44px}
 nav .links{display:flex;align-items:center;gap:20px}
@@ -287,11 +288,21 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
   .mrow,.body dl{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr)}
   .cards{grid-template-columns:minmax(0,1fr)}
-  .hero figure img{max-height:38vh}
+  /* mobile hero: title left, photo right (bleeds off the edge) */
+  .hero{padding-top:28px;grid-template-columns:minmax(0,1fr) auto;column-gap:0;row-gap:0;align-items:end}
+  .hero .text{display:contents}
+  .mbr{display:inline}
+  .hero h1{grid-column:1;grid-row:1;position:relative;z-index:1;white-space:normal;font-size:clamp(40px,12vw,56px);line-height:.92;padding-bottom:4px}
+  .hero .who{grid-column:1;grid-row:2;align-self:start;position:relative;z-index:1;margin-top:10px}
+  .hero figure{order:0;grid-column:2;grid-row:1/3;align-self:end;justify-content:flex-end;margin:0 calc(-1*max(5vw,20px)) 0 -56px}
+  .hero figure img{max-height:none;height:min(300px,40vh)}
+  .hero .shift,.hero .role,.hero .lead,.hero .btns{grid-column:1/-1}
+  .hero .btns{margin-bottom:48px}
   /* mobile readability: no text under 14px, slightly looser lines */
   body{line-height:1.65}
   .hero .role .en,.shift .sm,.voices .bfrow small,.vnote,.glabel .q,summary .t .k,.body dt,.mrow .ml small,.flow li::before,.pics figcaption,.cert .lab,.cards .who,.info dt,.vbefore small,.clist .k,.ptitle,.partners .pg small,.figs span,.jobs .role,.tiles span,.contact .rows small,footer,nav .brand b,.flow small{font-size:14px!important}
 }
+@media(max-width:360px){nav .wrap{gap:10px}nav .links{gap:8px}nav .brand .logo{height:14px}nav .links a.cta{padding:7px 12px}.hero h1{font-size:34px!important}}
 @media print{
   nav,.btns,.reel video{display:none}
   body{font-size:12.5px}
@@ -316,7 +327,7 @@ footer{padding:22px 0;font-size:13px;color:var(--sub)}
 <header id="top">
   <div class="wrap hero">
     <div class="text">
-      <h1>SOAMING LAB<span>.</span></h1>
+      <h1>SOAMING <br class="mbr">LAB<span>.</span></h1>
       <p class="who">Founder · Soaming</p>
       <div class="shift"><span class="bf">Tired eyes · Stiff bodies · Sleepy faces</span><span class="af">→ After class, <em>their eyes light up</em></span><span class="sm">Even people who never exercise stick with it right to the end.</span></div>
       <p class="role">A movement coach who brings the workout to you, no gym or gear required · Wellness program designer</p>
