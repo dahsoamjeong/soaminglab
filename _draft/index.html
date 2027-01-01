@@ -57,12 +57,12 @@ nav .mnav{display:none}
 .photos figcaption{margin-top:12px;font-size:14px;color:var(--sub);line-height:1.5}
 .photos figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:600}
 
-/* partners strip */
-.partners{margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.partners div{padding:22px 20px 0 0}
-.partners div+div{padding-left:20px;border-left:1px solid var(--line)}
-.partners span{display:block;font-size:14px;color:var(--mute)}
-.partners b{display:block;margin-top:6px;font-size:16px;font-weight:600;line-height:1.55}
+/* partners: logo row (text placeholders until logo files arrive) */
+.partners{margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:center}
+.partners .pl{font-size:20px;font-weight:700}
+.partners ul{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}
+.partners li{font-size:18px;font-weight:700;color:#9a9a9a;letter-spacing:-.01em;white-space:nowrap}
+.partners li img{height:32px;width:auto;filter:grayscale(1);opacity:.7}
 
 /* who: 3 columns */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -246,9 +246,9 @@ br.m{display:none}
   .sec .lead{font-size:17px}
   .btn{flex:1 1 100%}
   .photos{grid-template-columns:1fr 1fr;gap:12px 10px}
-  .partners{grid-template-columns:1fr 1fr}
-  .partners div,.partners div+div{padding:18px 12px 18px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .partners div:nth-child(2n){padding-left:14px;border-left:1px solid var(--line)}
+  .partners{grid-template-columns:1fr;gap:16px}
+  .partners ul{gap:12px 24px}
+  .partners li{font-size:16px}
   .three,.two,.ctypes{grid-template-columns:1fr}
   .three > div,.three > div+div,.ctypes > div,.ctypes > div+div{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
   .two > div:first-child{padding-right:0;border-right:0;padding-bottom:40px}
@@ -307,10 +307,10 @@ br.m{display:none}
     </div>
 
     <div class="partners" aria-label="함께한 곳">
-      <div><span>기업</span><b>METES · Spatial</b></div>
-      <div><span>학교</span><b>송일초등학교 · 한동대학교</b></div>
-      <div><span>웰니스 공간</span><b>에가톳 라이브러리 · AYWA · Vital Vibe Studio</b></div>
-      <div><span>브랜드</span><b>크라이치즈버거 · 콘치웨어 · DANP</b></div>
+      <p class="pl">함께한 곳</p>
+      <ul>
+        <li>METES</li><li>Spatial</li><li>송일초등학교</li><li>한동대학교</li><li>에가톳 라이브러리</li><li>AYWA</li><li>Vital Vibe Studio</li><li>크라이치즈버거</li><li>콘치웨어</li><li>DANP</li>
+      </ul>
     </div>
   </div>
 </header>
