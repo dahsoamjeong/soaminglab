@@ -1,6 +1,6 @@
 /* SOAMING LAB v3: project photo albums + lightbox (no inline JS, CSP-friendly) */
 (()=>{
-const base=document.querySelector('script[src$="assets/v3/main.js"]').getAttribute("src").replace("v3/main.js","v2/gallery/");
+const base=document.querySelector('script[src*="assets/v3/main.js"]').getAttribute("src").split("?")[0].replace("v3/main.js","v2/gallery/");
 const EN=document.documentElement.lang==="en";
 const T=EN?{songil:"Teacher training at Songil Elementary School",jeju:"Meet Yourself Through Movement in Jeju",aywa:"Meet Yourself Through Movement in Pangyo",intl:"Movement in English with internationals",small:"Small-group movement class"}
 :{songil:"송일초등학교 교원 연수",jeju:"움직임 끝에 만나는 나 in 제주",aywa:"움직임 끝에 만나는 나 in 판교",intl:"외국인과 함께한 영어 움직임 클래스",small:"한국인 대상 소그룹 움직임 클래스"};
