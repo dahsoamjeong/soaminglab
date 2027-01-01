@@ -1,27 +1,39 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="nojs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>DRAFT · SOAMING LAB 메인 화면 시안</title>
+<title>소밍랩 SOAMING LAB | 웰니스 경험 · 브랜드 파트너십 · 기업 웰니스</title>
+<meta name="description" content="소밍랩(SOAMING LAB)은 움직임 · 글쓰기 · 커뮤니티로 건강한 삶의 경험을 만들고, 좋은 웰니스 브랜드가 더 많은 고객을 만나도록 브랜드 전략 · 홈페이지 · 고객 커뮤니티 · AI 검색 마케팅을 함께하는 웰니스 브랜드입니다.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../assets/fonts/pretendard.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-:root{color-scheme:light;--ink:#141414;--sub:#5f5f5f;--line:#e4e4e4;--soft:#f5f5f3;--red:#e0574f;--redt:#c9372f}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+:root{color-scheme:light;--ink:#141414;--sub:#5c5c5c;--mute:#767676;--line:#e6e6e6;--soft:#f6f6f4;--red:#e0574f;--redt:#c9372f;--gap:clamp(96px,11vw,160px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+img,video{display:block;max-width:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,20px)}
 .dot{color:var(--red)}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 10px;vertical-align:middle;white-space:nowrap;flex:none}
+
+/* section rhythm: eyebrow + title + lead, then body */
+.sec{padding-top:var(--gap)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.sec h2{margin-top:14px;font-size:clamp(30px,3.8vw,46px);line-height:1.28;letter-spacing:-.03em;font-weight:700}
+.sec .lead{margin-top:20px;font-size:18px;color:var(--sub);max-width:36em}
+.body{margin-top:clamp(44px,5vw,64px)}
+.rule{border-top:1px solid var(--ink)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-nav .logo{height:18px;width:auto;margin-right:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .bar{display:flex;align-items:center;gap:28px;height:68px}
+nav .home{margin-right:auto}
+nav .logo{height:18px;width:auto}
 nav .links{display:flex;gap:26px;align-items:center}
 nav .links a{text-decoration:none;font-size:15px;color:var(--sub)}
 nav .links a:hover{color:var(--ink)}
@@ -29,96 +41,257 @@ nav .lang{font-size:13px;font-weight:700;color:var(--ink)!important;border:1px s
 nav .mnav{display:none}
 
 /* hero */
-.hero{padding:clamp(56px,8vw,112px) 0 0}
-.hero .tag{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
-.hero .tag b{font-weight:800;letter-spacing:-.01em}
-.hero h1{margin:26px 0 0;font-size:clamp(34px,5.4vw,72px);line-height:1.18;letter-spacing:-.035em;font-weight:700;max-width:15em}
-.hero p.lead{margin:28px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--sub);max-width:34em}
+.hero{padding-top:clamp(56px,8vw,104px)}
+.hero .id{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.hero .id b{font-weight:800}
+.hero h1{margin-top:26px;font-size:clamp(34px,5.4vw,70px);line-height:1.2;letter-spacing:-.035em;font-weight:700}
+.hero .lead{margin-top:28px;font-size:clamp(17px,1.5vw,19px);color:var(--sub);max-width:34em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:#fff;color:var(--ink)}
 .btn.p{background:var(--ink);color:#fff}
-.btn.p:hover{background:#000}
-.btn:not(.p):hover{background:var(--soft)}
+.btn:hover{opacity:.85}
 
-/* editorial photo row */
-.photos{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:14px}
-.photos figure{margin:0}
-.photos img{width:100%;height:clamp(220px,30vw,440px);object-fit:cover;border-radius:4px}
-.photos figcaption{margin-top:10px;font-size:14px;color:var(--sub);display:flex;flex-direction:column;gap:0}
-.photos figcaption b{color:var(--ink);font-weight:600}
+/* four equal photos */
+.photos{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:var(--soft)}
+.photos figcaption{margin-top:12px;font-size:14px;color:var(--sub);line-height:1.5}
+.photos figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:600}
 
-/* connect line */
-.connect{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
-.connect ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}
-.connect li+li::before{content:"·";margin:0 .6em;color:var(--red)}
-.connect p{margin:0;font-size:16px;color:var(--sub);text-align:right}
+/* partners strip */
+.partners{margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.partners div{padding:22px 20px 0 0}
+.partners div+div{padding-left:20px;border-left:1px solid var(--line)}
+.partners span{display:block;font-size:14px;color:var(--mute)}
+.partners b{display:block;margin-top:6px;font-size:16px;font-weight:600;line-height:1.55}
 
-/* what we do */
-.sec{padding:clamp(88px,10vw,140px) 0}
-.sec h2{margin:14px 0 0;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em;font-weight:700}
-.two{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
-.two > div{padding:36px 0 8px}
-.two > div:first-child{padding-right:clamp(24px,4vw,56px);border-right:1px solid var(--line)}
-.two > div:last-child{padding-left:clamp(24px,4vw,56px)}
-.two .k{font-size:14px;font-weight:800;letter-spacing:.14em}
-.two .k span{color:var(--red)}
-.two h3{margin:10px 0 0;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;font-weight:700}
-.two ul{list-style:none;margin:28px 0 0;padding:0}
-.two li{padding:16px 0;border-top:1px solid var(--line);font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.two li:last-child{border-bottom:1px solid var(--line)}
-.two li small{flex:none;font-size:13px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.two .more{display:inline-block;margin-top:24px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
-
-br.m{display:none}
-.three{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.three a{display:flex;flex-direction:column;gap:14px;padding:32px clamp(20px,2.4vw,32px) 8px 0;text-decoration:none}
-.three a+a{padding-left:clamp(20px,2.4vw,32px);border-left:1px solid var(--line)}
+/* who: 3 columns */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.three > div{padding:32px 32px 0 0;display:flex;flex-direction:column;gap:14px}
+.three > div+div{padding-left:32px;border-left:1px solid var(--line)}
 .three .k{font-size:14px;font-weight:700;color:var(--redt)}
-.three q{font-size:clamp(19px,1.8vw,23px);font-weight:700;line-height:1.45;letter-spacing:-.02em;quotes:"“" "”"}
-.three p{margin:0;font-size:16px;color:var(--sub)}
-.three b{margin-top:auto;padding-top:6px;font-size:15px;font-weight:600}
-.three a:hover b{text-decoration:underline}
-.two li > span{display:flex;flex-direction:column;gap:2px}
-.two li > span b{font-size:17px;font-weight:600;color:var(--ink)}
-.two li > span{font-size:15px;color:var(--sub)}
-.who{padding-bottom:0}
-.draftnote{position:fixed;right:12px;top:120px;z-index:9;background:#141414;color:#fff;font-size:12px;padding:6px 10px;border-radius:6px}
+.three q{font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.three p{font-size:16px;color:var(--sub)}
+.three a{margin-top:auto;padding-top:6px;font-size:15px;font-weight:600;text-decoration:none}
+.three a:hover{text-decoration:underline}
 
-@media(max-width:860px){
+/* what we do: 2 columns */
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two > div{padding-top:36px}
+.two > div:first-child{padding-right:48px;border-right:1px solid var(--line)}
+.two > div:last-child{padding-left:48px}
+.two .k{font-size:14px;font-weight:800;letter-spacing:.14em}
+.two h3{margin-top:10px;font-size:26px;letter-spacing:-.02em;font-weight:700}
+.list{margin-top:26px;border-top:1px solid var(--line)}
+.list li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.list li b{display:block;font-size:17px;font-weight:600}
+.list li span:not(.tag){display:block;font-size:15px;color:var(--sub);margin-top:2px}
+.two .more{display:inline-block;margin-top:24px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink)}
+
+/* corporate */
+.num{font-size:14px;font-weight:700;color:var(--redt)}
+.steps{margin-top:clamp(44px,5vw,64px);display:flex;flex-wrap:wrap;gap:8px 0;font-size:17px;font-weight:600}
+.steps li+li::before{content:"→";margin:0 14px;color:var(--mute);font-weight:400}
+.facts{margin-top:24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:20px 12px 20px 0}
+.facts span{display:block;font-size:14px;color:var(--mute)}
+.facts b{display:block;margin-top:4px;font-size:16px;font-weight:600}
+.voices{margin-top:clamp(56px,6vw,80px);background:var(--soft);padding:clamp(28px,4vw,56px)}
+.voices h3{font-size:20px;font-weight:700}
+.voices ul{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.voices li{font-size:18px;font-weight:500}
+.voices p{margin-top:20px;font-size:14px;color:var(--mute)}
+
+/* projects */
+.cat+.cat{margin-top:clamp(56px,6vw,80px)}
+.cat > h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.cat > h3 span{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--sub)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);padding:36px 0;border-bottom:1px solid var(--line)}
+.ph{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--soft)}
+.ph span{position:absolute;right:10px;bottom:10px;background:rgba(20,20,20,.82);color:#fff;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px}
+.ph.empty{aspect-ratio:4/3;border-radius:4px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;cursor:default}
+.ph.empty b{font-size:clamp(20px,2vw,26px);font-weight:700;letter-spacing:-.02em}
+.ph.empty small{font-size:14px;color:var(--mute)}
+.proj .meta{font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.proj h4{margin-top:8px;font-size:23px;line-height:1.4;letter-spacing:-.02em;font-weight:700}
+.proj .sum{margin-top:10px;font-size:17px}
+.proj dl{margin-top:18px;display:grid;grid-template-columns:88px 1fr;border-top:1px solid var(--line)}
+.proj dt,.proj dd{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.proj dt{color:var(--mute);font-weight:600}
+.proj dd{color:var(--sub)}
+.vids{margin-top:clamp(56px,6vw,80px)}
+.vids h3{font-size:20px;font-weight:700}
+.vgrid{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vgrid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#000}
+
+/* philosophy */
+.philo{background:var(--ink);color:#fff;margin-top:var(--gap);padding:var(--gap) 0}
+.philo .eyebrow{color:#a8a8a8}
+.philo h2{margin-top:14px;font-size:clamp(28px,3.4vw,42px);line-height:1.35;letter-spacing:-.03em;font-weight:700}
+.philo .txt{margin-top:40px;max-width:36em;display:grid;gap:20px;font-size:18px;color:#d6d6d6}
+.philo .end{margin-top:48px;font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.philo .end small{display:block;margin-top:10px;font-size:16px;font-weight:500;color:#a8a8a8;letter-spacing:0}
+
+/* founder */
+.fhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:end}
+.fhead img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:4px}
+.fhead .name{margin-top:14px;font-size:15px;color:var(--sub)}
+.fhead .name b{color:var(--ink);font-size:20px;font-weight:700;margin-right:8px}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.caps > div{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.caps > div:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.caps .en{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.caps b{display:block;margin-top:8px;font-size:19px;font-weight:700}
+.caps .big{display:block;margin-top:14px;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--redt);line-height:1.2}
+.caps .big small{font-size:15px;font-weight:600;color:var(--ink);margin-left:6px;letter-spacing:0}
+.caps p{margin-top:10px;font-size:16px;color:var(--sub)}
+.sub2{margin-top:clamp(56px,6vw,80px)}
+.sub2 > h3{font-size:20px;font-weight:700}
+.sub2 > h3 small{display:block;margin-top:4px;font-size:15px;font-weight:500;color:var(--sub)}
+.jobs{margin-top:20px;border-top:1px solid var(--ink)}
+.jobs li{display:grid;grid-template-columns:130px 230px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+.jobs .when{color:var(--mute)}
+.jobs .org{font-weight:700}
+.jobs .org small{display:block;font-weight:500;color:var(--sub);font-size:15px}
+.jobs p{color:var(--sub)}
+.side{margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.side div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.side div+div{padding-left:20px;border-left:1px solid var(--line)}
+.side b{display:block;font-size:26px;font-weight:700;color:var(--redt)}
+.side span{display:block;margin-top:4px;font-size:15px;color:var(--sub)}
+.quote{margin-top:clamp(56px,6vw,80px);border-left:3px solid var(--red);padding-left:24px}
+.quote p{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
+.quote span{display:block;margin-top:8px;font-size:15px;color:var(--sub)}
+details.more{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-weight:400;color:var(--sub)}
+details.more[open] summary::after{content:"−"}
+details.more .in{padding-bottom:28px;display:grid;gap:24px;font-size:16px;color:var(--sub);max-width:46em}
+details.more .in b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink)}
+.eps{display:grid;gap:6px;margin-top:10px}
+.eps a{text-decoration:none;color:var(--ink)}
+.eps a:hover{text-decoration:underline}
+
+/* contact */
+.ctypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctypes > div{padding:30px 30px 0 0;display:flex;flex-direction:column;gap:12px}
+.ctypes > div+div{padding-left:30px;border-left:1px solid var(--line)}
+.ctypes b{font-size:20px;font-weight:700;line-height:1.4}
+.ctypes p{font-size:16px;color:var(--sub)}
+.ctypes .go{margin-top:auto;padding-top:10px;display:flex;gap:20px;font-size:15px;font-weight:600}
+.ctypes .go a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.clinks{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.clinks a{padding:20px 16px 20px 0;text-decoration:none}
+.clinks a+a{padding-left:16px;border-left:1px solid var(--line)}
+.clinks small{display:block;font-size:14px;color:var(--mute)}
+.clinks b{display:block;margin-top:4px;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.clinks a:hover b{text-decoration:underline}
+footer{margin-top:var(--gap);border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* sticky numbered list */
+.stick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.stick-l{position:sticky;top:120px}
+.nlist{border-top:1px solid var(--ink)}
+.nlist li{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:clamp(32px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+.nlist .num{font-size:clamp(28px,3vw,40px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.nlist b{display:block;font-size:clamp(21px,2vw,26px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.nlist p{margin-top:10px;font-size:17px;color:var(--sub)}
+
+/* scroll interaction: items stay gray until they reach the middle of the screen */
+.js .hl > *{transition:color .45s ease,opacity .45s ease}
+.js .hl > :not(.on){color:#c8c8c8}
+.js .hl > :not(.on) *{color:inherit!important;border-color:var(--line)}
+.js .hl > :not(.on) .num{color:#d4d4d4!important}
+.js .hl > .on .num{color:var(--redt)}
+.js .philo .hl > :not(.on){color:#5a5a5a}
+.js .philo .hl > .on{color:#fff}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .hl > *{transition:none}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb img{max-width:min(92vw,1100px);max-height:82vh;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:14px;line-height:1}
+.lb .x{top:10px;right:14px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:15px}
+br.m{display:none}
+.draftnote{position:fixed;right:12px;bottom:12px;z-index:60;background:#141414;color:#fff;font-size:12px;padding:6px 10px;border-radius:6px}
+
+@media(max-width:960px){
+  .stick{grid-template-columns:1fr}
+  .stick-l{position:static}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .caps{grid-template-columns:1fr 1fr}
+  .caps > div:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .caps > div:nth-child(2n){padding-left:24px;border-left:1px solid var(--line)}
+  .clinks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clinks a:nth-child(4){padding-left:0;border-left:0}
+  .jobs li{grid-template-columns:120px 1fr}
+  .jobs li p{grid-column:2}
+}
+@media(max-width:720px){
+  body{font-size:16px}
+  html{scroll-padding-top:116px}
   nav .links a:not(.lang){display:none}
-  nav .wrap{height:60px}
-  nav .mnav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;height:42px;align-items:center;border-top:1px solid var(--line);scrollbar-width:none}
-  .mnav::-webkit-scrollbar{display:none}
-  .mnav a{font-size:15px;font-weight:600;text-decoration:none}
-  .photos{grid-template-columns:1fr 1fr}
-  .photos img,.photos figure:not(:first-child) img{height:200px}
-  .connect{grid-template-columns:1fr;gap:12px}
-  .connect p{text-align:left}
-  .two{grid-template-columns:1fr}
-  .three{grid-template-columns:1fr}
-  .three a,.three a+a{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
+  nav .bar{height:58px}
+  nav .mnav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;height:44px;align-items:center;border-top:1px solid var(--line);scrollbar-width:none}
+  nav .mnav::-webkit-scrollbar{display:none}
+  nav .mnav a{font-size:15px;font-weight:600;text-decoration:none}
+  .sec .lead{font-size:17px}
+  .btn{flex:1 1 100%}
+  .photos{grid-template-columns:1fr 1fr;gap:12px 10px}
+  .partners{grid-template-columns:1fr 1fr}
+  .partners div,.partners div+div{padding:18px 12px 18px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .partners div:nth-child(2n){padding-left:14px;border-left:1px solid var(--line)}
+  .three,.two,.ctypes{grid-template-columns:1fr}
+  .three > div,.three > div+div,.ctypes > div,.ctypes > div+div{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
   .two > div:first-child{padding-right:0;border-right:0;padding-bottom:40px}
   .two > div:last-child{padding-left:0;border-top:1px solid var(--ink)}
-  .btn{flex:1 1 auto;justify-content:center}
-  br.pc{display:none}br.m{display:inline}
-  .photos figcaption{flex-direction:column;gap:0}
+  .nlist li{grid-template-columns:52px 1fr;padding:28px 0}
+  .facts{grid-template-columns:1fr 1fr}
+  .steps{display:grid;gap:8px}
+  .steps li+li::before{content:"↓";display:block;margin:0 0 8px;font-size:15px}
+  .proj{grid-template-columns:1fr;gap:20px;padding:28px 0}
+  .proj dl{grid-template-columns:76px 1fr}
+  .vgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .fhead{grid-template-columns:1fr}
+  .fhead img{width:62%!important;max-width:260px}
+  br.m{display:inline}br.pc{display:none}
+  .draftnote{top:auto;bottom:8px;left:8px;right:auto;opacity:.8}
+  .caps{grid-template-columns:1fr}
+  .caps > div,.caps > div:nth-child(2n){padding:24px 0;border-left:0}
+  .jobs li{grid-template-columns:1fr;gap:4px}
+  .jobs li p{grid-column:auto}
+  .side{grid-template-columns:1fr 1fr}
+  .side div,.side div+div{padding:16px 12px 16px 0;border-left:0}
+  .side div:nth-child(2n){padding-left:14px;border-left:1px solid var(--line)}
+  .clinks{grid-template-columns:1fr}
+  .clinks a,.clinks a+a{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .clinks a:last-child{border-bottom:0}
 }
 </style>
 </head>
 <body>
 <nav>
-  <div class="wrap">
-    <img class="logo" src="../assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124">
+  <div class="wrap bar">
+    <a class="home" href="#top" aria-label="SOAMING LAB 처음으로"><img class="logo" src="../assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124"></a>
     <div class="links">
-      <a href="#about">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a><a class="lang" href="#">EN</a>
+      <a href="#philosophy">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a><a class="lang" href="../en/">EN</a>
     </div>
   </div>
-  <div class="wrap mnav"><a href="#about">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a></div>
+  <div class="wrap mnav"><a href="#philosophy">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a></div>
 </nav>
 
-<header class="hero" id="about">
+<!-- 1. MAIN -->
+<header class="hero" id="top">
   <div class="wrap">
-    <p class="tag"><b>SOAMING LAB<span class="dot">.</span></b><span>Move to Find Yourself.</span></p>
+    <p class="id"><b>SOAMING LAB<span class="dot">.</span></b><span>Move to Find Yourself.</span></p>
     <h1>웰니스로 사람을 살리고,<br>좋은 웰니스 브랜드의<br class="m"> 가치를<br class="pc"> 세상에 연결합니다<span class="dot">.</span></h1>
     <p class="lead">직원에게 다시 에너지를 주고 싶은 기업, 좋은 제품을 더 많은 고객에게 알리고 싶은 웰니스 브랜드, 사람이 모이는 공간을 만들고 싶은 운영자와 함께 기획부터 실행까지 합니다.</p>
     <div class="btns">
@@ -126,77 +299,344 @@ br.m{display:none}
       <a class="btn" href="#contact">비즈니스 협업 문의</a>
     </div>
 
-    <div class="photos">
-      <figure><img src="../assets/v3/hero-jeju.jpg" alt="제주 에가톳 라이브러리 클래스에서 의자를 잡고 동작을 하는 참여자들" style="object-position:50% 45%"><figcaption><b>움직임 + 회고 글쓰기</b>제주 · 에가톳 라이브러리</figcaption></figure>
-      <figure><img src="../assets/v3/hero-aywa.jpg" alt="판교 AYWA 협업 클래스에서 참여자들 앞에 선 정다솜"><figcaption><b>움직임 + 감정 알아보기</b>AYWA × 콘치웨어 × 크라이치즈버거</figcaption></figure>
-      <figure><img src="../assets/v3/hero-intl.jpg" alt="외국인 참여자들과 의자를 활용해 움직임 클래스를 하는 모습" style="object-position:50% 60%"><figcaption><b>영어 움직임 클래스 + 식사 네트워킹</b>외국인 대상 · Vital Vibe Studio</figcaption></figure>
-      <figure><img src="../assets/v3/hero-small.jpg" alt="한국인 소그룹 움직임 클래스에서 동작을 시범하는 정다솜" style="object-position:50% 40%"><figcaption><b>소그룹 움직임 클래스</b>한국인 대상</figcaption></figure>
+    <div class="photos rv">
+      <figure><img src="../assets/v3/hero-jeju.jpg" alt="제주 에가톳 라이브러리에서 의자를 잡고 움직이는 참여자들" style="object-position:60% 50%"><figcaption><b>움직임 + 회고 글쓰기</b>제주 · 에가톳 라이브러리</figcaption></figure>
+      <figure><img src="../assets/v3/hero-aywa.jpg" alt="판교 AYWA 협업 클래스에서 참여자들 앞에 선 정다솜" style="object-position:50% 30%"><figcaption><b>움직임 + 감정 알아보기</b>AYWA × 콘치웨어 × 크라이치즈버거</figcaption></figure>
+      <figure><img src="../assets/v3/hero-intl.jpg" alt="외국인 참여자들과 의자를 활용해 움직이는 모습" style="object-position:50% 55%"><figcaption><b>영어 움직임 클래스 + 식사 네트워킹</b>외국인 대상 · Vital Vibe Studio</figcaption></figure>
+      <figure><img src="../assets/v3/hero-small.jpg" alt="소그룹 움직임 클래스에서 동작을 시범하는 정다솜" style="object-position:50% 40%"><figcaption><b>소그룹 움직임 클래스</b>한국인 대상</figcaption></figure>
     </div>
 
-    <div class="connect">
-      <ul><li>사람</li><li>기업</li><li>브랜드</li><li>공간</li><li>콘텐츠</li></ul>
-      <p>서로 다른 것들을 연결해, 아이디어를 실제 프로젝트로 만듭니다.</p>
+    <div class="partners" aria-label="함께한 곳">
+      <div><span>기업</span><b>METES · Spatial</b></div>
+      <div><span>학교</span><b>송일초등학교 · 한동대학교</b></div>
+      <div><span>웰니스 공간</span><b>에가톳 라이브러리 · AYWA · Vital Vibe Studio</b></div>
+      <div><span>브랜드</span><b>크라이치즈버거 · 콘치웨어 · DANP</b></div>
     </div>
   </div>
 </header>
 
-<section class="sec who" id="who">
+<!-- WHO -->
+<section class="sec" id="who">
   <div class="wrap">
     <p class="eyebrow">Who we work with</p>
     <h2>이런 고민,<br>소밍랩이 함께 풉니다<span class="dot">.</span></h2>
-    <div class="three">
-      <a href="#corporate">
+    <div class="body three rule rv">
+      <div>
         <span class="k">기업 · 기관 담당자</span>
         <q>직원들에게 진짜 도움이 되는 복지 프로그램이 필요해요.</q>
         <p>워크숍 · 사내 행사처럼 이미 있는 일정 안에 웰니스 프로그램을 넣어요. 준비부터 결과 리포트까지 맡아, 담당자님 손이 덜 가게 해요.</p>
-        <b>기업 웰니스 보기 →</b>
-      </a>
-      <a href="#brands">
+        <a href="#corporate">기업 웰니스 보기 →</a>
+      </div>
+      <div>
         <span class="k">웰니스 브랜드 대표 · 마케터</span>
         <q>제품은 좋은데, 고객에게 그 가치가 잘 전해지지 않아요.</q>
         <p>고객이 직접 경험하는 협업 클래스, 팬이 되는 커뮤니티, 홈페이지와 AI 검색까지. 브랜드의 가치가 고객에게 닿는 길을 만들어요.</p>
-        <b>브랜드 파트너십 보기 →</b>
-      </a>
-      <a href="#projects">
+        <a href="#brands">브랜드 파트너십 보기 →</a>
+      </div>
+      <div>
         <span class="k">공간 · 커뮤니티 운영자</span>
         <q>공간은 준비됐는데, 사람이 찾아올 이유가 필요해요.</q>
         <p>움직임 · 글쓰기 · 네트워킹을 엮은 프로그램으로, 처음 온 사람이 다시 찾아오는 자리를 함께 만들어요.</p>
-        <b>함께한 프로젝트 보기 →</b>
-      </a>
+        <a href="#projects">함께한 프로젝트 보기 →</a>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- 2. WHAT WE DO -->
 <section class="sec" id="what">
   <div class="wrap">
     <p class="eyebrow">What we do</p>
     <h2>좋은 가치가<br>더 많은 사람에게 닿도록<span class="dot">.</span></h2>
-    <div class="two">
+    <div class="body two rule rv">
       <div id="people">
-        <p class="k">FOR PEOPLE <span>—</span></p>
+        <p class="k">FOR PEOPLE <span class="dot">—</span></p>
         <h3>건강한 삶의 경험을 만듭니다.</h3>
-        <ul>
-          <li><span><b>몸을 깨우고, 나를 돌아보는 시간</b>움직임 · 글쓰기 · 자기 이해를 잇는 자체 웰니스 프로그램</span></li>
-          <li><span><b>브랜드 · 공간과 함께 여는 클래스</b>좋은 공간과 제품을 사람들이 직접 경험하는 원데이 클래스</span></li>
-          <li><span><b>일상에서 이어지는 웰니스</b>커뮤니티 및 라이프스타일 콘텐츠</span><small>준비 중</small></li>
+        <ul class="list hl">
+          <li><div><b>몸을 깨우고, 나를 돌아보는 시간</b><span>움직임 · 글쓰기 · 자기 이해를 잇는 자체 웰니스 프로그램</span></div></li>
+          <li><div><b>브랜드 · 공간과 함께 여는 클래스</b><span>좋은 공간과 제품을 사람들이 직접 경험하는 원데이 클래스</span></div></li>
+          <li><div><b>언어와 국적을 넘어 연결되는 자리</b><span>영어로 진행하는 움직임 클래스와 식사 네트워킹</span></div></li>
+          <li><div><b>일상에서 이어지는 웰니스</b><span>커뮤니티 및 라이프스타일 콘텐츠</span></div><span class="tag">준비 중</span></li>
         </ul>
-        <a class="more" href="#">웰니스 경험 자세히 보기</a>
+        <a class="more" href="#projects">웰니스 경험 프로젝트 보기</a>
       </div>
       <div id="brands">
-        <p class="k">FOR BRANDS <span>—</span></p>
+        <p class="k">FOR BRANDS <span class="dot">—</span></p>
         <h3>좋은 브랜드의 성장을 돕습니다.</h3>
-        <ul>
-          <li><span><b>브랜드가 제대로 보이도록</b>브랜드 전략 · 홈페이지 · UX/UI</span></li>
-          <li><span><b>AI에게도 추천받도록</b>AI 검색 마케팅 (GEO) · ChatGPT 같은 AI 검색에서 브랜드가 소개되도록</span></li>
-          <li><span><b>고객이 팬이 되도록</b>고객 커뮤니티 기획 및 운영</span></li>
-          <li><span><b>협업이 실제 결과로 이어지도록</b>브랜드 협업 · 행사 · 프로젝트 PM</span></li>
-          <li id="corporate"><span><b>직원이 다시 에너지를 얻도록</b>기업 · 기관 웰니스 프로그램</span></li>
+        <ul class="list hl">
+          <li><div><b>브랜드가 제대로 보이도록</b><span>브랜드 전략 · 홈페이지 · UX/UI</span></div></li>
+          <li><div><b>AI에게도 추천받도록</b><span>AI 검색 마케팅 (GEO) · ChatGPT 같은 AI 검색에서 브랜드가 소개되도록</span></div></li>
+          <li><div><b>고객이 팬이 되도록</b><span>고객 커뮤니티 기획 및 운영</span></div></li>
+          <li><div><b>협업이 실제 결과로 이어지도록</b><span>브랜드 협업 · 행사 · 프로젝트 PM</span></div></li>
+          <li><div><b>직원이 다시 에너지를 얻도록</b><span>기업 · 기관 웰니스 프로그램</span></div></li>
         </ul>
-        <a class="more" href="#">브랜드 파트너십 자세히 보기</a>
+        <a class="more" href="#contact">브랜드 파트너십 문의하기</a>
       </div>
     </div>
   </div>
 </section>
+
+<!-- CORPORATE WELLNESS -->
+<section class="sec" id="corporate">
+  <div class="wrap">
+    <div class="stick">
+      <div class="stick-l">
+        <p class="eyebrow">Corporate wellness</p>
+        <h2>기업 · 기관 웰니스,<br>담당자님은 일정만 잡아주세요<span class="dot">.</span></h2>
+        <p class="lead">준비부터 진행, 결과 보고까지 소밍랩이 맡아요. 직원들은 더 가벼운 몸으로 일터에 돌아가요.</p>
+      </div>
+      <ol class="nlist hl">
+        <li><span class="num">01</span><div><b>이미 있는 일정 안에서</b><p>워크숍, 사내 행사, 월례회의처럼 잡혀 있는 시간에 넣어요. 1시간 세션부터 반나절 워크숍까지 맞춰 구성해요.</p></div></li>
+        <li><span class="num">02</span><div><b>공간 · 장비 없이 어디서든</b><p>회의실 의자와 물병이 운동 도구가 돼요. 회의실, 카페, 교실 어디서든 출근복 그대로 시작해요.</p></div></li>
+        <li><span class="num">03</span><div><b>보고서까지 한 번에</b><p>참여 인원, 만족도, 수업 전후 컨디션 변화와 현장 사진을 한 장 리포트로 드려요. 내부 보고에 그대로 쓰시면 돼요.</p></div></li>
+        <li><span class="num">04</span><div><b>한국어 · 영어로 진행</b><p>처음부터 끝까지 영어로도 진행해요. 외국인 직원이 많은 팀도 통역을 따로 부르지 않아도 돼요.</p></div></li>
+      </ol>
+    </div>
+    <ol class="steps" aria-label="진행 순서"><li>사전 미팅</li><li>맞춤 기획</li><li>프로그램 진행</li><li>결과 리포트</li></ol>
+    <div class="facts">
+      <div><span>시간</span><b>1시간 ~ 여러 회차</b></div>
+      <div><span>장소</span><b>회의실 · 교실 · 모임 공간</b></div>
+      <div><span>준비물</span><b>의자와 물병</b></div>
+      <div><span>언어</span><b>한국어 · 영어</b></div>
+      <div><span>인원</span><b>규모에 맞춰 조정</b></div>
+    </div>
+    <div class="voices">
+      <h3>수업이 끝나면, 이런 말이 나와요</h3>
+      <ul>
+        <li>“짧은 시간 운동이 많이 된 거 같아요”</li>
+        <li>“관절이 어디 있는지 알았다”</li>
+        <li>“잡생각이 없어졌다”</li>
+        <li>“코어에 힘이 들어가니까 다시 운동하고 싶다”</li>
+        <li>“에너지를 얻었다”</li>
+        <li>“재밌다”</li>
+        <li>“도전했다”</li>
+        <li>“다시 무언가를 잘 해보고 싶은 용기를 얻었다”</li>
+      </ul>
+      <p>수업이 끝난 뒤 참여자들이 남긴 말이에요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Our projects</p>
+    <h2>기획부터 현장까지,<br>직접 만든 프로젝트<span class="dot">.</span></h2>
+    <p class="lead">누구를 위해, 왜, 어떤 경험을 만들었는지 정리했어요. 사진을 누르면 현장 사진을 더 볼 수 있어요.</p>
+
+    <div class="body">
+      <div class="cat">
+        <h3>Brand &amp; Space Collaboration <span>브랜드 · 공간 협업</span></h3>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="jeju"><img src="../assets/v2/gallery/jeju03.jpg" alt="제주 에가톳 라이브러리 클래스 현장" loading="lazy"><span>사진 11장</span></button>
+          <div>
+            <p class="meta">2026 · 에가톳 라이브러리 (제주)</p>
+            <h4>움직임 끝에 만나는 나 in 제주</h4>
+            <p class="sum">몸을 깨우는 움직임 뒤에, 한 해를 글로 돌아보는 회고 클래스.</p>
+            <dl><dt>대상</dt><dd>제주 웰니스 공간을 찾은 참여자</dd><dt>기획 의도</dt><dd>한 해의 끝에서 몸과 마음을 함께 정리하는 시간</dd><dt>경험</dt><dd>움직임으로 몸을 깨운 뒤, 한 해의 생각과 감정을 글로 쓰고 함께 나눔</dd></dl>
+          </div>
+        </article>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="aywa"><img src="../assets/v2/gallery/photo19.jpg" alt="판교 AYWA 협업 클래스 현장" loading="lazy"><span>사진 7장</span></button>
+          <div>
+            <p class="meta">2026 · AYWA × 콘치웨어 × 크라이치즈버거 (판교)</p>
+            <h4>움직임 끝에 만나는 나 in 판교</h4>
+            <p class="sum">요가 스튜디오에 직접 제안해, 세 브랜드와 함께 연 움직임 · 감정 알아보기 클래스.</p>
+            <dl><dt>대상</dt><dd>스튜디오 · 브랜드 고객</dd><dt>기획 의도</dt><dd>공간과 브랜드를 고객이 직접 경험하는 협업 자리</dd><dt>경험</dt><dd>움직임으로 몸을 깨운 뒤, 글쓰기로 내 감정을 알아보는 시간</dd></dl>
+          </div>
+        </article>
+        <article class="proj rv">
+          <div class="ph empty"><b>FIXNESS</b><small>진행 중</small></div>
+          <div>
+            <p class="meta">2026 · FIXNESS <span class="tag">진행 중</span></p>
+            <h4>FIXNESS 홈페이지 리뉴얼</h4>
+            <p class="sum">브랜드의 가치가 고객에게 잘 전해지도록, 브랜드 전략과 홈페이지를 새로 설계하고 있어요.</p>
+            <dl><dt>범위</dt><dd>브랜드 전략 · 홈페이지 · UX/UI</dd></dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="cat">
+        <h3>Wellness Experiences <span>웰니스 경험</span></h3>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="intl"><img src="../assets/v2/gallery/photo09.jpg" alt="외국인 대상 영어 움직임 클래스 현장" loading="lazy"><span>사진 7장</span></button>
+          <div>
+            <p class="meta">2026 · Vital Vibe Studio</p>
+            <h4>외국인과 함께한 영어 움직임 클래스 + 식사 네트워킹</h4>
+            <p class="sum">추석을 앞두고, 가족과 떨어져 한국에 사는 외국인들이 서로 연결되도록 연 자리.</p>
+            <dl><dt>대상</dt><dd>한국에 사는 외국인</dd><dt>기획 의도</dt><dd>명절을 앞두고 서로 연결되는 시간</dd><dt>경험</dt><dd>영어로 진행한 움직임 클래스와 식사 네트워킹</dd></dl>
+          </div>
+        </article>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="small"><img src="../assets/v2/gallery/photo04.jpg" alt="한국인 대상 소그룹 움직임 클래스 현장" loading="lazy"><span>사진 6장</span></button>
+          <div>
+            <p class="meta">2026 · 소그룹</p>
+            <h4>한국인 대상 소그룹 움직임 클래스</h4>
+            <p class="sum">운동이 처음인 분도 부담 없이 따라오며, 움직이는 동안 에너지를 얻어가는 시간.</p>
+            <dl><dt>대상</dt><dd>운동을 시작하고 싶은 개인 · 소그룹</dd><dt>기획 의도</dt><dd>혼자서는 이어가기 어려운 운동을 함께 즐겁게</dd><dt>경험</dt><dd>작은 범위로 버티며 반복하는 동작으로 일상을 버티는 힘 기르기</dd></dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="cat">
+        <h3>Education &amp; Community <span>교육 · 커뮤니티</span></h3>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="songil"><img src="../assets/v2/gallery/photo30.jpg" alt="송일초등학교 교원 연수 현장" loading="lazy"><span>사진 4장</span></button>
+          <div>
+            <p class="meta">2026 · 송일초등학교</p>
+            <h4>교실에서 실천하는 움직임 교육 · 교원 연수</h4>
+            <p class="sum">선생님들이 교실에서 아이들과 함께 움직일 수 있도록, 직접 실습하는 2시간 연수.</p>
+            <dl><dt>대상</dt><dd>초등학교 선생님</dd><dt>기획 의도</dt><dd>교실에서 바로 쓰는 움직임 교육</dd><dt>경험</dt><dd>실습과 함께, 아침 조례에 바로 적용하는 방법까지 안내</dd></dl>
+          </div>
+        </article>
+        <article class="proj rv">
+          <div class="ph empty"><b>Spatial × Zoom</b><small>온라인 세션 · 2023</small></div>
+          <div>
+            <p class="meta">2023 · Spatial × Zoom <span class="tag">소밍랩 창립 전 · 창업자 프로젝트</span></p>
+            <h4>메타버스 온라인 운동 세션</h4>
+            <p class="sum">각자 집에서 Spatial과 Zoom으로 함께한 온라인 매트 필라테스 세션.</p>
+            <dl><dt>기획 의도</dt><dd>장소에 상관없이 함께 운동하는 방식 실험</dd></dl>
+          </div>
+        </article>
+        <article class="proj rv">
+          <div class="ph empty"><b>Girls, Let’s Workout</b><small>대학 커뮤니티 · 2019</small></div>
+          <div>
+            <p class="meta">2019 · 대학 커뮤니티 <span class="tag">소밍랩 창립 전 · 창업자 프로젝트</span></p>
+            <h4>Girls, Let’s Workout</h4>
+            <p class="sum">대학 여성 24명이 6개월 동안 매주 모여 운동을 습관으로 만든 커뮤니티.</p>
+            <dl><dt>경험</dt><dd>매주 스컬프트와 매트 필라테스</dd></dl>
+          </div>
+        </article>
+      </div>
+
+      <div class="vids">
+        <h3>현장 영상</h3>
+        <div class="vgrid">
+          <video src="../assets/portfolio/video4.mp4" poster="../assets/portfolio/video4.jpg" controls playsinline preload="none" aria-label="수업 영상 1"></video>
+          <video src="../assets/portfolio/video1.mp4" poster="../assets/portfolio/video1.jpg" controls playsinline preload="none" aria-label="수업 영상 2"></video>
+          <video src="../assets/portfolio/video2.mp4" poster="../assets/portfolio/video2.jpg" controls playsinline preload="none" aria-label="수업 영상 3"></video>
+          <video src="../assets/portfolio/video3.mp4" poster="../assets/portfolio/video3.jpg" controls playsinline preload="none" aria-label="수업 영상 4"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PHILOSOPHY -->
+<section class="philo" id="philosophy">
+  <div class="wrap">
+    <p class="eyebrow">Our philosophy</p>
+    <h2>우리는 누구나 각자의<br>고유함과 가능성을 가지고 있다고 믿습니다<span class="dot">.</span></h2>
+    <div class="txt hl">
+      <p>웰니스는 단순히 운동하고 잘 먹고 쉬는 것을 넘어, 몸과 마음, 영혼을 돌보며 나답게 살아가는 삶의 방식입니다.</p>
+      <p>소밍랩은 움직임, 글, 콘텐츠, 공간과 사람을 연결해 건강한 삶을 경험할 수 있는 기회를 만듭니다. 그리고 같은 가치를 추구하는 브랜드들과 함께 그 경험이 더 많은 사람의 일상에 닿도록 돕습니다.</p>
+    </div>
+    <p class="end">보여지는 웰니스를 넘어<br>삶에 남는 웰니스로<span class="dot">.</span><small>Move to Find Yourself.</small></p>
+  </div>
+</section>
+
+<!-- 5. FOUNDER -->
+<section class="sec" id="founder">
+  <div class="wrap">
+    <div class="fhead">
+      <img src="../assets/v2/main-cut.webp" alt="소밍랩 대표 정다솜" width="900" height="1200">
+      <div>
+        <p class="eyebrow">Founder</p>
+        <p class="name"><b>정다솜</b>Soaming · SOAMING LAB 대표</p>
+        <h2>사람과 브랜드를 연결해,<br>아이디어를 실제 프로젝트로<span class="dot">.</span></h2>
+        <p class="lead">외국계 · 대기업 · 스타트업에서 커뮤니티, 교육, 사업개발, 마케팅을 해 온 기획자예요. 웰니스 사업을 하기 위해 움직임 클래스로 시작했어요.</p>
+      </div>
+    </div>
+
+    <div class="body caps rv">
+      <div><span class="en">Community Building</span><b>커뮤니티를 만들어요</b><span class="big">1,000명+<small>창업가 커뮤니티</small></span><p>창업가 커뮤니티를 초기부터 함께 만들고, 기업 고객 커뮤니티를 기획했어요.</p></div>
+      <div><span class="en">Business Development</span><b>사업을 발굴하고 팔아요</b><span class="big">B2U · B2B</span><p>대학 대상 AI · 창업 교육 사업을 발굴부터 운영까지 맡고, 대리점 계약 영업을 했어요.</p></div>
+      <div><span class="en">Branding &amp; Marketing</span><b>브랜드를 알려요</b><span class="big">71.4%<small>뉴스레터 평균 오픈율</small></span><p>1,000명+ 커뮤니티 뉴스레터, 브랜드 콘텐츠, 고객 커뮤니티를 운영했어요.</p></div>
+      <div><span class="en">Education &amp; Events</span><b>교육과 행사를 이끌어요</b><span class="big">300회+<small>모더레이팅 · 사회</small></span><p>교육 프로그램을 기획하고, 베트남 대학생 대상 부트캠프에서 영어로 강의했어요.</p></div>
+      <div><span class="en">Digital Experience</span><b>디지털 경험을 설계해요</b><span class="big">UX/UI</span><p>UI/UX 디자인 전공. 서비스 기획과 AI 프로덕트 개발 경험이 있어요.</p></div>
+      <div><span class="en">Movement</span><b>움직임을 가르쳐요</b><span class="big">10년+<small>운동 경력</small></span><p>발레 6년, 웨이트 트레이닝 10년 등 다양한 운동 경험. 영어로도 지도해요.</p></div>
+    </div>
+
+    <div class="sub2">
+      <h3>이전 경력<small>소밍랩 창업 전, 회사에서 쌓은 경험이에요.</small></h3>
+      <ul class="jobs">
+        <li><span class="when">2026</span><span class="org">멋쟁이사자처럼<small>B2U 사업개발</small></span><p>대학 대상 AI · 창업 교육 사업의 발굴부터 운영까지</p></li>
+        <li><span class="when">2024 – 2026</span><span class="org">FURSYS Group<small>교육 · 영업 · 마케팅</small></span><p>커뮤니티 매니저로 시작해 유통망 교육 · 커뮤니티, 대리점 계약 영업까지</p></li>
+        <li><span class="when">2022 – 2024</span><span class="org">MCM · METES Institute<small>Founding Member</small></span><p>1,000명+ 창업가 커뮤니티를 처음부터 함께 구축</p></li>
+        <li><span class="when">2022</span><span class="org">(주)라이너스<small>전략기획</small></span><p>서비스 기획과 사업 제안서 작성</p></li>
+      </ul>
+    </div>
+
+    <div class="sub2">
+      <h3>회사 밖에서 해 온 일</h3>
+      <div class="side">
+        <div><b>300명</b><span>관객 앞 모더레이팅 · 행사 사회</span></div>
+        <div><b>30명</b><span>팀을 이끌고 받은 공모전 대상</span></div>
+        <div><b>20명</b><span>베트남 대학생 대상 영어 강의</span></div>
+        <div><b>3개</b><span>직접 만든 유튜브 채널</span></div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <p>“She could sell Moncler in the desert.”</p>
+      <span>사막에서도 몽클레어를 팔 사람. 함께 일했던 대표님이 해주신 말이에요.</span>
+    </div>
+
+    <details class="more">
+      <summary>자격 · 운동 이력 · 학력 · 연재 더 보기</summary>
+      <div class="in">
+        <div><b>자격</b><p>Barre Method Certified Instructor · 2026, 영어로 지도하는 과정으로 취득</p></div>
+        <div><b>운동 이력</b><p>어릴 때 6년 동안 발레를 했고, 미국에서 고등학교를 다니며 치어댄스팀과 육상부 단거리 선수로 뛰었어요.</p>
+          <div class="chips"><span>발레 6년</span><span>웨이트 트레이닝 10년</span><span>필라테스</span><span>F45 · 팀버핏</span><span>복싱</span><span>수영</span><span>축구</span><span>조정</span><span>치어댄스</span><span>육상 단거리</span></div></div>
+        <div><b>학력</b><p>한동대학교 ICT창업학부 · UI UX 디자인 전공 (2018 – 2022) · 미국 Georgia주 사립 고등학교 졸업</p></div>
+        <div><b>“웰니스 강사요?” 인스타그램 연재</b><p>안정적인 월급을 내려놓고 웰니스 창업을 시작한 이야기</p>
+          <div class="eps">
+            <a href="https://www.instagram.com/p/DfbqnOcO_6x/">1편 · 은사 그리고 에너지</a>
+            <a href="https://www.instagram.com/p/DfcsmNUvs_H/">2편 · 몰입, 선한 영향력</a>
+            <a href="https://www.instagram.com/p/DfdvOWuhD6J/">3편 · 제로 투 원, 문화사역</a>
+            <a href="https://www.instagram.com/p/DffC70rt3ZP/">4편 · 운동인의 삶으로 진입</a>
+            <a href="https://www.instagram.com/p/DfgohwWNvU4/">5편 · 웰니스는 나를 알고, 나에게 편한 걸 고르는 일</a>
+            <a href="https://www.instagram.com/p/DfgzHRZAofe/">6편 · 다정함은 체력에서 그리고 나의 꿈</a>
+          </div></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 6. CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>어떤 이야기든,<br>편하게 시작해 보세요<span class="dot">.</span></h2>
+    <p class="lead">아직 구체적이지 않은 아이디어도 좋아요. 문의 유형을 골라 주시면 더 빠르게 답변드릴게요.</p>
+    <div class="body ctypes rule rv">
+      <div><span class="num">01</span><b>웰니스 프로그램 · 기업 · 기관 출강</b><p>워크숍, 사내 행사, 교원 연수, 소그룹 클래스</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EC%9B%B0%EB%8B%88%EC%8A%A4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
+      <div><span class="num">02</span><b>브랜드 협업 · 커뮤니티 기획</b><p>협업 클래스, 브랜드 행사, 고객 커뮤니티</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
+      <div><span class="num">03</span><b>브랜드 전략 · 웹사이트 · AI 검색 마케팅</b><p>브랜드 전략, 홈페이지 · UX/UI, GEO</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%A0%84%EB%9E%B5%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
+    </div>
+    <div class="clinks">
+      <a href="mailto:soaminglab@gmail.com"><small>이메일</small><b>soaminglab@gmail.com</b></a>
+      <a href="https://www.instagram.com/soaminglab.official/"><small>Instagram · SOAMING LAB</small><b>@soaminglab.official</b></a>
+      <a href="https://www.instagram.com/soaming/"><small>Instagram · 정다솜</small><b>@soaming</b></a>
+      <a href="https://www.youtube.com/@soaminglab"><small>YouTube</small><b>@soaminglab</b></a>
+      <a href="https://www.linkedin.com/in/soaming/"><small>LinkedIn</small><b>in/soaming</b></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© SOAMING LAB · 대표 정다솜</span><span>Move to Find Yourself.</span></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="x" id="lbClose" type="button" aria-label="닫기">×</button>
+  <button class="pv" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nx" id="lbNext" type="button" aria-label="다음 사진">›</button>
+  <p id="lbInfo"></p>
+</div>
 <div class="draftnote">시안 · 실제 사이트 아님</div>
+<script src="../assets/v3/main.js"></script>
 </body>
 </html>
