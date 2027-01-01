@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>DRAFT · SOAMING LAB 메인 화면 시안</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/pretendard.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light;--ink:#141414;--sub:#5f5f5f;--line:#e4e4e4;--soft:#f5f5f3;--red:#e0574f;--redt:#c9372f}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.dot{color:var(--red)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+nav .logo{height:18px;width:auto;margin-right:auto}
+nav .links{display:flex;gap:26px;align-items:center}
+nav .links a{text-decoration:none;font-size:15px;color:var(--sub)}
+nav .links a:hover{color:var(--ink)}
+nav .lang{font-size:13px;font-weight:700;color:var(--ink)!important;border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+nav .mnav{display:none}
+
+/* hero */
+.hero{padding:clamp(56px,8vw,112px) 0 0}
+.hero .tag{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:600}
+.hero .tag b{font-weight:800;letter-spacing:-.01em}
+.hero h1{margin:26px 0 0;font-size:clamp(34px,5.4vw,72px);line-height:1.18;letter-spacing:-.035em;font-weight:700;max-width:15em}
+.hero p.lead{margin:28px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--sub);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:#fff}
+.btn.p:hover{background:#000}
+.btn:not(.p):hover{background:var(--soft)}
+
+/* editorial photo row */
+.photos{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:14px}
+.photos figure{margin:0}
+.photos img{width:100%;height:clamp(220px,30vw,440px);object-fit:cover;border-radius:4px}
+.photos figcaption{margin-top:10px;font-size:14px;color:var(--sub);display:flex;gap:8px}
+.photos figcaption b{color:var(--ink);font-weight:600}
+
+/* connect line */
+.connect{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.connect ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 0;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}
+.connect li+li::before{content:"·";margin:0 .6em;color:var(--red)}
+.connect p{margin:0;font-size:16px;color:var(--sub);text-align:right}
+
+/* what we do */
+.sec{padding:clamp(88px,10vw,140px) 0}
+.sec h2{margin:14px 0 0;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em;font-weight:700}
+.two{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.two > div{padding:36px 0 8px}
+.two > div:first-child{padding-right:clamp(24px,4vw,56px);border-right:1px solid var(--line)}
+.two > div:last-child{padding-left:clamp(24px,4vw,56px)}
+.two .k{font-size:14px;font-weight:800;letter-spacing:.14em}
+.two .k span{color:var(--red)}
+.two h3{margin:10px 0 0;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;font-weight:700}
+.two ul{list-style:none;margin:28px 0 0;padding:0}
+.two li{padding:16px 0;border-top:1px solid var(--line);font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.two li:last-child{border-bottom:1px solid var(--line)}
+.two li small{flex:none;font-size:13px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.two .more{display:inline-block;margin-top:24px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+br.m{display:none}
+.draftnote{position:fixed;right:12px;top:120px;z-index:9;background:#141414;color:#fff;font-size:12px;padding:6px 10px;border-radius:6px}
+
+@media(max-width:860px){
+  nav .links a:not(.lang){display:none}
+  nav .wrap{height:60px}
+  nav .mnav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;height:42px;align-items:center;border-top:1px solid var(--line);scrollbar-width:none}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{font-size:15px;font-weight:600;text-decoration:none}
+  .photos{grid-template-columns:1fr 1fr}
+  .photos figure:first-child{grid-column:1/-1}
+  .photos figure:not(:first-child) img{height:160px}
+  .connect{grid-template-columns:1fr;gap:12px}
+  .connect p{text-align:left}
+  .two{grid-template-columns:1fr}
+  .two > div:first-child{padding-right:0;border-right:0;padding-bottom:40px}
+  .two > div:last-child{padding-left:0;border-top:1px solid var(--ink)}
+  .btn{flex:1 1 auto;justify-content:center}
+  br.pc{display:none}br.m{display:inline}
+  .photos figcaption{flex-direction:column;gap:0}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <img class="logo" src="../assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124">
+    <div class="links">
+      <a href="#about">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a><a class="lang" href="#">EN</a>
+    </div>
+  </div>
+  <div class="wrap mnav"><a href="#about">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a></div>
+</nav>
+
+<header class="hero" id="about">
+  <div class="wrap">
+    <p class="tag"><b>SOAMING LAB<span class="dot">.</span></b><span>Move to Find Yourself.</span></p>
+    <h1>웰니스로 사람을 살리고,<br>좋은 웰니스 브랜드의<br class="m"> 가치를<br class="pc"> 세상에 연결합니다<span class="dot">.</span></h1>
+    <p class="lead">소밍랩은 움직임, 글, 콘텐츠, 공간과 사람을 연결해 건강한 삶을 경험하는 기회를 만들고, 같은 가치를 추구하는 브랜드가 더 많은 사람을 만나도록 돕습니다.</p>
+    <div class="btns">
+      <a class="btn p" href="#people">웰니스 경험 둘러보기 <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#contact">비즈니스 협업 문의</a>
+    </div>
+
+    <div class="photos">
+      <figure><img src="../assets/v3/hero-jeju.jpg" alt="제주 에가톳 라이브러리에서 진행한 움직임과 회고 클래스"><figcaption><b>움직임 끝에 만나는 나</b>제주 · 에가톳 라이브러리</figcaption></figure>
+      <figure><img src="../assets/v3/hero-aywa.jpg" alt="판교 AYWA 스튜디오 협업 클래스 참여자 단체 사진"><figcaption><b>브랜드 협업</b>AYWA × 콘치웨어 × 크라이치즈버거</figcaption></figure>
+      <figure><img src="../assets/v3/hero-school.jpg" alt="송일초등학교 교원 연수 현장"><figcaption><b>교육</b>송일초등학교 교원 연수</figcaption></figure>
+    </div>
+
+    <div class="connect">
+      <ul><li>사람</li><li>기업</li><li>브랜드</li><li>공간</li><li>콘텐츠</li></ul>
+      <p>서로 다른 것들을 연결해, 아이디어를 실제 프로젝트로 만듭니다.</p>
+    </div>
+  </div>
+</header>
+
+<section class="sec" id="what">
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2>좋은 가치가<br>더 많은 사람에게 닿게 하다<span class="dot">.</span></h2>
+    <div class="two">
+      <div id="people">
+        <p class="k">FOR PEOPLE <span>—</span></p>
+        <h3>건강한 삶의 경험을 만듭니다.</h3>
+        <ul>
+          <li>자체 웰니스 프로그램</li>
+          <li>움직임 · 글쓰기 · 자기 이해를 연결하는 경험</li>
+          <li>커뮤니티 및 라이프스타일 콘텐츠 <small>준비 중</small></li>
+        </ul>
+        <a class="more" href="#">웰니스 경험 자세히 보기</a>
+      </div>
+      <div id="brands">
+        <p class="k">FOR BRANDS <span>—</span></p>
+        <h3>좋은 브랜드의 성장을 돕습니다.</h3>
+        <ul>
+          <li>브랜드 전략 · 디지털 경험 (홈페이지 · UX/UI)</li>
+          <li>고객 커뮤니티 기획 및 운영</li>
+          <li>브랜드 협업 · 행사 · 프로젝트 PM</li>
+          <li>기업 · 기관 웰니스 프로그램</li>
+          <li>AI 검색 마케팅 (GEO) <small>준비 중</small></li>
+        </ul>
+        <a class="more" href="#">브랜드 파트너십 자세히 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="draftnote">시안 · 실제 사이트 아님</div>
+</body>
+</html>
