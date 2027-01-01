@@ -41,10 +41,10 @@ nav .mnav{display:none}
 .btn:not(.p):hover{background:var(--soft)}
 
 /* editorial photo row */
-.photos{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:14px}
+.photos{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:14px}
 .photos figure{margin:0}
 .photos img{width:100%;height:clamp(220px,30vw,440px);object-fit:cover;border-radius:4px}
-.photos figcaption{margin-top:10px;font-size:14px;color:var(--sub);display:flex;gap:8px}
+.photos figcaption{margin-top:10px;font-size:14px;color:var(--sub);display:flex;flex-direction:column;gap:0}
 .photos figcaption b{color:var(--ink);font-weight:600}
 
 /* connect line */
@@ -91,8 +91,7 @@ br.m{display:none}
   .mnav::-webkit-scrollbar{display:none}
   .mnav a{font-size:15px;font-weight:600;text-decoration:none}
   .photos{grid-template-columns:1fr 1fr}
-  .photos figure:first-child{grid-column:1/-1}
-  .photos figure:not(:first-child) img{height:160px}
+  .photos img,.photos figure:not(:first-child) img{height:200px}
   .connect{grid-template-columns:1fr;gap:12px}
   .connect p{text-align:left}
   .two{grid-template-columns:1fr}
@@ -128,9 +127,10 @@ br.m{display:none}
     </div>
 
     <div class="photos">
-      <figure><img src="../assets/v3/hero-jeju.jpg" alt="제주 에가톳 라이브러리 클래스에서 의자를 잡고 동작을 하는 참여자들" style="object-position:50% 45%"><figcaption><b>움직임 끝에 만나는 나</b>제주 · 에가톳 라이브러리</figcaption></figure>
-      <figure><img src="../assets/v3/hero-aywa.jpg" alt="판교 AYWA 협업 클래스에서 참여자들 앞에 선 정다솜"><figcaption><b>브랜드 협업</b>AYWA × 콘치웨어 × 크라이치즈버거</figcaption></figure>
-      <figure><img src="../assets/v3/hero-intl.jpg" alt="외국인 참여자들과 의자를 활용해 바레 동작을 하는 모습" style="object-position:50% 60%"><figcaption><b>외국인 영어 바레 클래스</b>Vital Vibe Studio</figcaption></figure>
+      <figure><img src="../assets/v3/hero-jeju.jpg" alt="제주 에가톳 라이브러리 클래스에서 의자를 잡고 동작을 하는 참여자들" style="object-position:50% 45%"><figcaption><b>움직임 + 회고 글쓰기</b>제주 · 에가톳 라이브러리</figcaption></figure>
+      <figure><img src="../assets/v3/hero-aywa.jpg" alt="판교 AYWA 협업 클래스에서 참여자들 앞에 선 정다솜"><figcaption><b>움직임 + 감정 알아보기</b>AYWA × 콘치웨어 × 크라이치즈버거</figcaption></figure>
+      <figure><img src="../assets/v3/hero-intl.jpg" alt="외국인 참여자들과 의자를 활용해 바레 동작을 하는 모습" style="object-position:50% 60%"><figcaption><b>영어 바레 + 식사 네트워킹</b>외국인 대상 · Vital Vibe Studio</figcaption></figure>
+      <figure><img src="../assets/v3/hero-small.jpg" alt="한국인 소그룹 바레 클래스에서 동작을 시범하는 정다솜" style="object-position:50% 40%"><figcaption><b>소그룹 바레</b>한국인 대상</figcaption></figure>
     </div>
 
     <div class="connect">
