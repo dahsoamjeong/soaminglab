@@ -105,9 +105,17 @@ nav .mnav{display:none}
 .partners ul{gap:22px 40px}
 .partners li img{height:52px;width:auto;filter:grayscale(1);opacity:.72;transition:filter .2s,opacity .2s}
 .partners li.w img{height:28px}
-.partners li.ccb img{height:44px;border-radius:6px}
+.partners li.ccb img{height:38px}
 .partners li.fx img{height:20px}
 .partners li:hover img{filter:none;opacity:1}
+/* logo strip */
+.partners .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.partners .mq ul{flex-wrap:nowrap;width:max-content;gap:0;animation:mq 45s linear infinite}
+.partners .mq li{margin-right:56px}
+.partners .mq:hover ul{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:720px){.partners .mq li{margin-right:36px}.partners .mq ul{animation-duration:35s}}
+
 .partners li.l-aywa img{height:24px}
 .partners li.l-conch img{height:30px}
 .partners li.l-egattoc img{height:22px}
@@ -318,7 +326,7 @@ br.m{display:none}
   .partners li{font-size:16px}
   .partners li img{height:42px}
   .partners li.w img{height:22px}
-  .partners li.ccb img{height:36px}
+  .partners li.ccb img{height:30px}
   .partners li.fx img{height:16px}
   .partners li.l-aywa img{height:20px}
   .partners li.l-conch img{height:24px}

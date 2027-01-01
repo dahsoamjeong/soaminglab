@@ -40,6 +40,14 @@ const update=()=>{ticking=false;const c=innerHeight/2;
     kids.forEach(k=>k.classList.toggle("on",k===best));});};
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);update();
+/* partner logos: endless strip drifting left to right (static when reduced motion is preferred) */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll(".partners ul").forEach(u=>{
+    const wrap=document.createElement("div");wrap.className="mq";u.parentNode.insertBefore(wrap,u);wrap.appendChild(u);
+    [...u.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute("aria-hidden","true");c.querySelectorAll("img").forEach(i=>{i.alt="";i.removeAttribute("title")});u.appendChild(c);});
+    u.querySelectorAll("img").forEach(i=>i.loading="eager");
+  });
+}
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target);}}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".rv").forEach(e=>rv.observe(e));
 })();
