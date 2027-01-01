@@ -192,6 +192,22 @@ details.more .in b{color:var(--ink)}
 footer{margin-top:var(--gap);border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* folds and small additions */
+details.fold{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.fold > summary{cursor:pointer;list-style:none;padding:22px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::after{content:"+";font-weight:400;color:var(--sub)}
+details.fold[open] > summary::after{content:"−"}
+details.fold[open]{padding-bottom:40px}
+details.fold .cat{margin-top:24px}
+details.fold .facts{margin-top:0}
+.morev{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px}
+.worry{margin-top:14px;font-size:17px;font-weight:600;color:var(--sub)}
+.more2{display:inline-block;margin-top:28px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink)}
+nav .links a.cta{color:#fff!important;background:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600}
+.in2 .jobs li{grid-template-columns:110px 200px 1fr}
+.in2 .side b{font-size:22px}
+
 /* sticky numbered list */
 .stick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 .stick-l{position:sticky;top:120px}
@@ -293,7 +309,7 @@ p,dd,li{text-wrap:pretty}
   <div class="wrap bar">
     <a class="home" href="#top" aria-label="SOAMING LAB home"><img class="logo" src="../../assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124"></a>
     <div class="links">
-      <a href="#philosophy">About</a><a href="#people">Experiences</a><a href="#brands">For Brands</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="lang" href="../" lang="ko">KO</a>
+      <a href="#philosophy">About</a><a href="#people">Experiences</a><a href="#brands">For Brands</a><a href="#projects">Projects</a><a class="cta" href="#contact">Contact</a><a class="lang" href="../" lang="ko">KO</a>
     </div>
   </div>
   <div class="wrap mnav"><a href="#philosophy">About</a><a href="#people">Experiences</a><a href="#brands">For Brands</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
@@ -306,8 +322,8 @@ p,dd,li{text-wrap:pretty}
     <h1><span class="ln">Bringing people back to life with wellness<span class="dot">.</span></span> <span class="ln">Connecting great wellness brands to the world<span class="dot">.</span></span></h1>
     <p class="lead">We partner with companies that want their teams recharged, wellness brands that want more people to discover them, and spaces that need a reason for people to show up. From the first idea to the day itself.</p>
     <div class="btns">
-      <a class="btn p" href="#people">Explore experiences <span aria-hidden="true">→</span></a>
-      <a class="btn" href="#contact">Work with us</a>
+      <a class="btn p" href="#contact">Work with us <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#people">Explore experiences</a>
     </div>
 
     <div class="photos rv">
@@ -326,33 +342,6 @@ p,dd,li{text-wrap:pretty}
   </div>
 </header>
 
-<!-- WHO -->
-<section class="sec" id="who">
-  <div class="wrap">
-    <p class="eyebrow">Who we work with</p>
-    <h2>Sound familiar?<br>Let’s fix that together<span class="dot">.</span></h2>
-    <div class="body three rule rv">
-      <div>
-        <span class="k">HR &amp; people teams</span>
-        <q>We need a wellbeing program our people will actually use.</q>
-        <p>We fit wellness into time you already have, like offsites and team events. We take care of everything from planning to the wrap-up report, so almost nothing lands on your plate.</p>
-        <a href="#corporate">Corporate wellness →</a>
-      </div>
-      <div>
-        <span class="k">Wellness brand founders &amp; marketers</span>
-        <q>Our product is great. We just can’t get customers to see it.</q>
-        <p>Classes where customers try you first-hand, communities that turn them into fans, and a website that AI search can actually find. We make sure what makes you great lands with the people you want.</p>
-        <a href="#brands">For brands →</a>
-      </div>
-      <div>
-        <span class="k">Space &amp; community hosts</span>
-        <q>The space is ready. We just need a reason for people to come.</q>
-        <p>Programs that weave together movement, writing and connection, so first-timers leave already planning their next visit.</p>
-        <a href="#projects">See our projects →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 2. WHAT WE DO -->
 <section class="sec" id="what">
@@ -360,21 +349,10 @@ p,dd,li{text-wrap:pretty}
     <p class="eyebrow">What we do</p>
     <h2>Helping good things<br>reach more people<span class="dot">.</span></h2>
     <div class="body two rule rv">
-      <div id="people">
-        <p class="k">FOR PEOPLE <span class="dot">—</span></p>
-        <h3>Experiences for a healthier life.</h3>
-        <ul class="list hl">
-          <li><div><b>Move your body, check in with yourself</b><span>Our own programs that connect movement, writing and self-understanding</span></div></li>
-          <li><div><b>Stretch out the stiffness</b><span>Stretching programs</span></div></li>
-          <li><div><b>Classes hosted with brands and spaces</b><span>One-day classes where people get to try great spaces and products for themselves</span></div></li>
-          <li><div><b>Connection across languages and cultures</b><span>Movement classes in English, followed by dinner and conversation</span></div></li>
-          <li><div><b>Wellness that sticks</b><span>Community and lifestyle content for everyday life</span></div><span class="tag">Coming soon</span></li>
-        </ul>
-        <a class="more" href="#projects">See wellness projects</a>
-      </div>
       <div id="brands">
         <p class="k">FOR BRANDS <span class="dot">—</span></p>
         <h3>Helping good brands grow.</h3>
+        <p class="worry">“Our product is great. We just can’t get customers to see it.”</p>
         <ul class="list hl">
           <li><div><b>Get seen for who you are</b><span>Brand strategy · Website · UX/UI</span></div></li>
           <li><div><b>Get recommended by AI</b><span>Generative engine optimization (GEO), so ChatGPT and other AI tools bring you up</span></div></li>
@@ -384,7 +362,38 @@ p,dd,li{text-wrap:pretty}
         </ul>
         <a class="more" href="#contact">Talk to us about your brand</a>
       </div>
+      <div id="people">
+        <p class="k">FOR PEOPLE <span class="dot">—</span></p>
+        <h3>Experiences for a healthier life.</h3>
+        <p class="worry">“The space is ready. We just need a reason for people to come.”</p>
+        <ul class="list hl">
+          <li><div><b>Move your body, check in with yourself</b><span>Our own programs that connect movement, writing and self-understanding</span></div></li>
+          <li><div><b>Stretch out the stiffness</b><span>Stretching programs</span></div></li>
+          <li><div><b>Classes hosted with brands and spaces</b><span>One-day classes where people get to try great spaces and products for themselves</span></div></li>
+          <li><div><b>Connection across languages and cultures</b><span>Movement classes in English, followed by dinner and conversation</span></div></li>
+          <li><div><b>Wellness that sticks</b><span>Community and lifestyle content for everyday life</span></div><span class="tag">Coming soon</span></li>
+        </ul>
+        <a class="more" href="#projects">See wellness projects</a>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- WHY SOAMING LAB -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why SOAMING LAB</p>
+    <h2>Growing a brand takes experience.<br>We bring plenty of it<span class="dot">.</span></h2>
+    <p class="lead">Community, marketing, business development, education and digital experience. Hands-on work from a global company, a large corporation and startups, now put to work for the brands we partner with.</p>
+    <div class="body caps rv">
+      <div><span class="en">Branding &amp; Marketing</span><b>I get brands noticed</b><span class="big">71.4%<small>avg. newsletter open rate</small></span><p>Ran the newsletter for a 1,000+ member community, along with brand content and customer communities.</p></div>
+      <div><span class="en">Community Building</span><b>I build communities</b><span class="big">1,000+<small>founder community</small></span><p>Helped build a founder community from the ground up, and designed customer communities for a large company.</p></div>
+      <div><span class="en">Digital Experience</span><b>I design digital experiences</b><span class="big">UX/UI</span><p>Studied UI/UX design, with hands-on experience in service planning and AI product development.</p></div>
+      <div><span class="en">Business Development</span><b>I find and win new business</b><span class="big">B2U · B2B</span><p>Took university AI and startup education programs from first pitch to delivery, and closed dealer contracts in sales.</p></div>
+      <div><span class="en">Education &amp; Events</span><b>I lead programs and events</b><span class="big">300+<small>sessions moderated &amp; hosted</small></span><p>Designed education programs and taught university students in English at a bootcamp in Vietnam.</p></div>
+      <div><span class="en">Movement</span><b>I teach movement</b><span class="big">10+ yrs<small>of training</small></span><p>Six years of ballet, ten of weight training and plenty more. I teach in English, too.</p><p>I also ran a women’s workout community at university in 2019 and online metaverse workout sessions in 2023.</p></div>
+    </div>
+    <a class="more2" href="#founder">Meet the founder →</a>
   </div>
 </section>
 
@@ -405,6 +414,18 @@ p,dd,li{text-wrap:pretty}
       </ol>
     </div>
     <ol class="steps" aria-label="How it works"><li>Intro call</li><li>Custom plan</li><li>The session</li><li>Wrap-up report</li></ol>
+    <div class="voices">
+      <h3>What people say after class</h3>
+      <ul>
+        <li>“Such a short session, but a real workout”</li>
+        <li>“My mind finally went quiet”</li>
+        <li>“I got my energy back”</li>
+        <li>“It gave me the courage to want to be good at something again”</li>
+      </ul>
+      <p>Comments participants left after class, translated from Korean.</p>
+    </div>
+    <details class="fold">
+      <summary>Session details &amp; more feedback</summary>
     <div class="facts">
       <div><span>Length</span><b>1 hour to multi-session</b></div>
       <div><span>Where</span><b>Meeting rooms · Classrooms · Event spaces</b></div>
@@ -412,20 +433,13 @@ p,dd,li{text-wrap:pretty}
       <div><span>Language</span><b>Korean · English</b></div>
       <div><span>Group size</span><b>Adjusted to your team</b></div>
     </div>
-    <div class="voices">
-      <h3>What people say after class</h3>
-      <ul>
-        <li>“Such a short session, but a real workout”</li>
+      <ul class="morev">
         <li>“I finally know where my joints are”</li>
-        <li>“My mind finally went quiet”</li>
         <li>“Feeling my core fire up makes me want to train again”</li>
-        <li>“I got my energy back”</li>
         <li>“So much fun”</li>
         <li>“I challenged myself”</li>
-        <li>“It gave me the courage to want to be good at something again”</li>
       </ul>
-      <p>Comments participants left after class, translated from Korean.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -439,15 +453,6 @@ p,dd,li{text-wrap:pretty}
     <div class="body">
       <div class="cat">
         <h3>Brand &amp; Space Collaboration</h3>
-        <article class="proj rv">
-          <button class="ph" type="button" data-album="jeju"><img src="../../assets/v2/gallery/jeju03.jpg" alt="Class at Egattoc Library in Jeju" loading="lazy"><span>11 photos</span></button>
-          <div>
-            <p class="meta">2026 · Egattoc Library, Jeju</p>
-            <h4>Meet Yourself Through Movement in Jeju</h4>
-            <p class="sum">A year-end class: wake the body up with movement, then look back on the year in writing.</p>
-            <dl><dt>For</dt><dd>Guests at a wellness space in Jeju</dd><dt>Why</dt><dd>A chance to close out the year, body and mind</dd><dt>What</dt><dd>Movement to wake the body, then writing and sharing thoughts and feelings from the year</dd></dl>
-          </div>
-        </article>
         <article class="proj rv">
           <button class="ph" type="button" data-album="aywa"><img src="../../assets/v2/gallery/photo19.jpg" alt="Collaboration class at AYWA, Pangyo" loading="lazy"><span>7 photos</span></button>
           <div>
@@ -466,8 +471,16 @@ p,dd,li{text-wrap:pretty}
             <dl><dt>Scope</dt><dd>Brand strategy · Website · UX/UI</dd></dl>
           </div>
         </article>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="jeju"><img src="../../assets/v2/gallery/jeju03.jpg" alt="Class at Egattoc Library in Jeju" loading="lazy"><span>11 photos</span></button>
+          <div>
+            <p class="meta">2026 · Egattoc Library, Jeju</p>
+            <h4>Meet Yourself Through Movement in Jeju</h4>
+            <p class="sum">A year-end class: wake the body up with movement, then look back on the year in writing.</p>
+            <dl><dt>For</dt><dd>Guests at a wellness space in Jeju</dd><dt>Why</dt><dd>A chance to close out the year, body and mind</dd><dt>What</dt><dd>Movement to wake the body, then writing and sharing thoughts and feelings from the year</dd></dl>
+          </div>
+        </article>
       </div>
-
       <div class="cat">
         <h3>Wellness Experiences</h3>
         <article class="proj rv">
@@ -479,6 +492,11 @@ p,dd,li{text-wrap:pretty}
             <dl><dt>For</dt><dd>Internationals living in Korea</dd><dt>Why</dt><dd>Connection at a time of year when many feel far from home</dd><dt>What</dt><dd>A movement class in English, followed by dinner and conversation</dd></dl>
           </div>
         </article>
+      </div>
+      <details class="fold">
+        <summary>More projects &amp; videos</summary>
+      <div class="cat">
+        <h3>Wellness Experiences</h3>
         <article class="proj rv">
           <button class="ph" type="button" data-album="small"><img src="../../assets/v2/gallery/photo04.jpg" alt="Small-group movement class for Korean participants" loading="lazy"><span>6 photos</span></button>
           <div>
@@ -489,7 +507,6 @@ p,dd,li{text-wrap:pretty}
           </div>
         </article>
       </div>
-
       <div class="cat">
         <h3>Education &amp; Community</h3>
         <article class="proj rv">
@@ -502,7 +519,6 @@ p,dd,li{text-wrap:pretty}
           </div>
         </article>
       </div>
-
       <div class="vids">
         <h3>On site</h3>
         <div class="vgrid">
@@ -512,6 +528,7 @@ p,dd,li{text-wrap:pretty}
           <video src="../../assets/portfolio/video3.mp4" poster="../../assets/portfolio/video3.jpg" controls playsinline preload="none" aria-label="Class video 4"></video>
         </div>
       </div>
+      </details>
     </div>
   </div>
 </section>
@@ -542,16 +559,18 @@ p,dd,li{text-wrap:pretty}
       </div>
     </div>
 
-    <div class="body caps rv">
-      <div><span class="en">Community Building</span><b>I build communities</b><span class="big">1,000+<small>founder community</small></span><p>Helped build a founder community from the ground up, and designed customer communities for a large company.</p></div>
-      <div><span class="en">Business Development</span><b>I find and win new business</b><span class="big">B2U · B2B</span><p>Took university AI and startup education programs from first pitch to delivery, and closed dealer contracts in sales.</p></div>
-      <div><span class="en">Branding &amp; Marketing</span><b>I get brands noticed</b><span class="big">71.4%<small>avg. newsletter open rate</small></span><p>Ran the newsletter for a 1,000+ member community, along with brand content and customer communities.</p></div>
-      <div><span class="en">Education &amp; Events</span><b>I lead programs and events</b><span class="big">300+<small>sessions moderated &amp; hosted</small></span><p>Designed education programs and taught university students in English at a bootcamp in Vietnam.</p></div>
-      <div><span class="en">Digital Experience</span><b>I design digital experiences</b><span class="big">UX/UI</span><p>Studied UI/UX design, with hands-on experience in service planning and AI product development.</p></div>
-      <div><span class="en">Movement</span><b>I teach movement</b><span class="big">10+ yrs<small>of training</small></span><p>Six years of ballet, ten of weight training and plenty more. I teach in English, too.</p><p>I also ran a women’s workout community at university in 2019 and online metaverse workout sessions in 2023.</p></div>
+
+
+
+    <div class="quote">
+      <p>“She could sell Moncler in the desert.”</p>
+      <span>Something a CEO I once worked with said about me.</span>
     </div>
 
-    <div class="sub2">
+    <details class="more">
+      <summary>Career, certification, training &amp; more</summary>
+      <div class="in">
+        <div class="sub2 in2">
       <h3>Before SOAMING LAB<small>Where I worked before starting my own company.</small></h3>
       <ul class="jobs">
         <li><span class="when">2026</span><span class="org">LIKELION<small>B2U Business Development</small></span><p>University AI and startup education programs, from first pitch to delivery</p></li>
@@ -560,8 +579,7 @@ p,dd,li{text-wrap:pretty}
         <li><span class="when">2022</span><span class="org">Linus Inc.<small>Strategy &amp; Planning</small></span><p>Service planning and business proposals</p></li>
       </ul>
     </div>
-
-    <div class="sub2">
+        <div class="sub2 in2">
       <h3>Outside of work</h3>
       <div class="side">
         <div><b>300</b><span>people in the audience at events I moderated and hosted</span></div>
@@ -570,15 +588,6 @@ p,dd,li{text-wrap:pretty}
         <div><b>3</b><span>YouTube channels I started</span></div>
       </div>
     </div>
-
-    <div class="quote">
-      <p>“She could sell Moncler in the desert.”</p>
-      <span>Something a CEO I once worked with said about me.</span>
-    </div>
-
-    <details class="more">
-      <summary>Certification, training, education &amp; series</summary>
-      <div class="in">
         <div><b>Certification</b><p>Barre Method Certified Instructor · 2026, trained and certified in English</p></div>
         <div><b>Training background</b><p>Six years of ballet as a kid, then cheer team and sprinting on the track team at high school in the U.S.</p>
           <div class="chips"><span>Ballet, 6 yrs</span><span>Weight training, 10 yrs</span><span>Pilates</span><span>F45 · Timberfit</span><span>Boxing</span><span>Swimming</span><span>Soccer</span><span>Rowing</span><span>Cheerleading</span><span>Sprinting</span></div></div>
@@ -607,12 +616,12 @@ p,dd,li{text-wrap:pretty}
     <h2>Got an idea?<br>Let’s talk<span class="dot">.</span></h2>
     <p class="lead">Half-baked ideas welcome. Pick a topic and we’ll get back to you sooner.</p>
     <div class="body ctypes rule rv">
-      <div><span class="num">01</span><b>Wellness programs · Corporate &amp; on-site sessions</b><p>Offsites, team events, teacher training, small-group classes</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BWellness%20program%20inquiry%5D">Email</a></div></div>
+      <div><span class="num">01</span><b>Brand strategy · Website · AI search marketing</b><p>Brand strategy, website and UX/UI, GEO</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BBrand%20strategy%20inquiry%5D">Email</a></div></div>
       <div><span class="num">02</span><b>Brand collaborations · Community</b><p>Collaboration classes, brand events, customer communities</p>
         <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BBrand%20collaboration%20inquiry%5D">Email</a></div></div>
-      <div><span class="num">03</span><b>Brand strategy · Website · AI search marketing</b><p>Brand strategy, website and UX/UI, GEO</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BBrand%20strategy%20inquiry%5D">Email</a></div></div>
+      <div><span class="num">03</span><b>Wellness programs · Corporate &amp; on-site sessions</b><p>Offsites, team events, teacher training, small-group classes</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BWellness%20program%20inquiry%5D">Email</a></div></div>
     </div>
     <div class="clinks">
       <a href="mailto:soaminglab@gmail.com"><small>Email</small><b>soaminglab@gmail.com</b></a>

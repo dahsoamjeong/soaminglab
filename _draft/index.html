@@ -192,6 +192,22 @@ details.more .in b{color:var(--ink)}
 footer{margin-top:var(--gap);border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* folds and small additions */
+details.fold{margin-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.fold > summary{cursor:pointer;list-style:none;padding:22px 0;font-size:17px;font-weight:600;display:flex;justify-content:space-between}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::after{content:"+";font-weight:400;color:var(--sub)}
+details.fold[open] > summary::after{content:"−"}
+details.fold[open]{padding-bottom:40px}
+details.fold .cat{margin-top:24px}
+details.fold .facts{margin-top:0}
+.morev{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:18px}
+.worry{margin-top:14px;font-size:17px;font-weight:600;color:var(--sub)}
+.more2{display:inline-block;margin-top:28px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink)}
+nav .links a.cta{color:#fff!important;background:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600}
+.in2 .jobs li{grid-template-columns:110px 200px 1fr}
+.in2 .side b{font-size:22px}
+
 /* sticky numbered list */
 .stick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 .stick-l{position:sticky;top:120px}
@@ -282,7 +298,7 @@ br.m{display:none}
   <div class="wrap bar">
     <a class="home" href="#top" aria-label="SOAMING LAB 처음으로"><img class="logo" src="../assets/v2/logo-black.png" alt="SOAMING LAB" width="1200" height="124"></a>
     <div class="links">
-      <a href="#philosophy">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a><a class="lang" href="en/" lang="en">EN</a>
+      <a href="#philosophy">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a class="cta" href="#contact">문의하기</a><a class="lang" href="en/" lang="en">EN</a>
     </div>
   </div>
   <div class="wrap mnav"><a href="#philosophy">브랜드 소개</a><a href="#people">웰니스 경험</a><a href="#brands">브랜드 파트너십</a><a href="#projects">프로젝트</a><a href="#contact">문의</a></div>
@@ -295,8 +311,8 @@ br.m{display:none}
     <h1>웰니스로 사람을 살리고,<br>좋은 웰니스 브랜드의<br class="m"> 가치를<br class="pc"> 세상에 연결합니다<span class="dot">.</span></h1>
     <p class="lead">직원에게 다시 에너지를 주고 싶은 기업, 좋은 제품을 더 많은 고객에게 알리고 싶은 웰니스 브랜드, 사람이 모이는 공간을 만들고 싶은 운영자와 함께 기획부터 실행까지 합니다.</p>
     <div class="btns">
-      <a class="btn p" href="#people">웰니스 경험 둘러보기 <span aria-hidden="true">→</span></a>
-      <a class="btn" href="#contact">비즈니스 협업 문의</a>
+      <a class="btn p" href="#contact">비즈니스 협업 문의 <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#people">웰니스 경험 둘러보기</a>
     </div>
 
     <div class="photos rv">
@@ -315,33 +331,6 @@ br.m{display:none}
   </div>
 </header>
 
-<!-- WHO -->
-<section class="sec" id="who">
-  <div class="wrap">
-    <p class="eyebrow">Who we work with</p>
-    <h2>이런 고민,<br>소밍랩이 함께 풉니다<span class="dot">.</span></h2>
-    <div class="body three rule rv">
-      <div>
-        <span class="k">기업 · 기관 담당자</span>
-        <q>직원들에게 진짜 도움이 되는 복지 프로그램이 필요해요.</q>
-        <p>워크숍 · 사내 행사처럼 이미 있는 일정 안에 웰니스 프로그램을 넣어요. 준비부터 결과 리포트까지 맡아, 담당자님 손이 덜 가게 해요.</p>
-        <a href="#corporate">기업 웰니스 보기 →</a>
-      </div>
-      <div>
-        <span class="k">웰니스 브랜드 대표 · 마케터</span>
-        <q>제품은 좋은데, 고객에게 그 가치가 잘 전해지지 않아요.</q>
-        <p>고객이 직접 경험하는 협업 클래스, 팬이 되는 커뮤니티, 홈페이지와 AI 검색까지. 브랜드의 가치가 고객에게 닿는 길을 만들어요.</p>
-        <a href="#brands">브랜드 파트너십 보기 →</a>
-      </div>
-      <div>
-        <span class="k">공간 · 커뮤니티 운영자</span>
-        <q>공간은 준비됐는데, 사람이 찾아올 이유가 필요해요.</q>
-        <p>움직임 · 글쓰기 · 네트워킹을 엮은 프로그램으로, 처음 온 사람이 다시 찾아오는 자리를 함께 만들어요.</p>
-        <a href="#projects">함께한 프로젝트 보기 →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 2. WHAT WE DO -->
 <section class="sec" id="what">
@@ -349,21 +338,10 @@ br.m{display:none}
     <p class="eyebrow">What we do</p>
     <h2>좋은 가치가<br>더 많은 사람에게 닿도록<span class="dot">.</span></h2>
     <div class="body two rule rv">
-      <div id="people">
-        <p class="k">FOR PEOPLE <span class="dot">—</span></p>
-        <h3>건강한 삶의 경험을 만듭니다.</h3>
-        <ul class="list hl">
-          <li><div><b>몸을 깨우고, 나를 돌아보는 시간</b><span>움직임 · 글쓰기 · 자기 이해를 잇는 자체 웰니스 프로그램</span></div></li>
-          <li><div><b>굳은 몸을 풀어주는 스트레칭</b><span>스트레칭 프로그램</span></div></li>
-          <li><div><b>브랜드 · 공간과 함께 여는 클래스</b><span>좋은 공간과 제품을 사람들이 직접 경험하는 원데이 클래스</span></div></li>
-          <li><div><b>언어와 국적을 넘어 연결되는 자리</b><span>영어로 진행하는 움직임 클래스와 식사 네트워킹</span></div></li>
-          <li><div><b>일상에서 이어지는 웰니스</b><span>커뮤니티 및 라이프스타일 콘텐츠</span></div><span class="tag">준비 중</span></li>
-        </ul>
-        <a class="more" href="#projects">웰니스 경험 프로젝트 보기</a>
-      </div>
       <div id="brands">
         <p class="k">FOR BRANDS <span class="dot">—</span></p>
         <h3>좋은 브랜드의 성장을 돕습니다.</h3>
+        <p class="worry">“제품은 좋은데, 고객에게 그 가치가 잘 전해지지 않아요.”</p>
         <ul class="list hl">
           <li><div><b>브랜드가 제대로 보이도록</b><span>브랜드 전략 · 홈페이지 · UX/UI</span></div></li>
           <li><div><b>AI에게도 추천받도록</b><span>AI 검색 마케팅 (GEO) · ChatGPT 같은 AI 검색에서 브랜드가 소개되도록</span></div></li>
@@ -373,7 +351,38 @@ br.m{display:none}
         </ul>
         <a class="more" href="#contact">브랜드 파트너십 문의하기</a>
       </div>
+      <div id="people">
+        <p class="k">FOR PEOPLE <span class="dot">—</span></p>
+        <h3>건강한 삶의 경험을 만듭니다.</h3>
+        <p class="worry">“공간은 준비됐는데, 사람이 찾아올 이유가 필요해요.”</p>
+        <ul class="list hl">
+          <li><div><b>몸을 깨우고, 나를 돌아보는 시간</b><span>움직임 · 글쓰기 · 자기 이해를 잇는 자체 웰니스 프로그램</span></div></li>
+          <li><div><b>굳은 몸을 풀어주는 스트레칭</b><span>스트레칭 프로그램</span></div></li>
+          <li><div><b>브랜드 · 공간과 함께 여는 클래스</b><span>좋은 공간과 제품을 사람들이 직접 경험하는 원데이 클래스</span></div></li>
+          <li><div><b>언어와 국적을 넘어 연결되는 자리</b><span>영어로 진행하는 움직임 클래스와 식사 네트워킹</span></div></li>
+          <li><div><b>일상에서 이어지는 웰니스</b><span>커뮤니티 및 라이프스타일 콘텐츠</span></div><span class="tag">준비 중</span></li>
+        </ul>
+        <a class="more" href="#projects">웰니스 경험 프로젝트 보기</a>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- WHY SOAMING LAB -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why SOAMING LAB</p>
+    <h2>브랜드를 키우는 일,<br>이미 해 본 경험으로 함께합니다<span class="dot">.</span></h2>
+    <p class="lead">커뮤니티, 마케팅, 사업개발, 교육, 디지털 경험까지. 외국계 · 대기업 · 스타트업에서 직접 해 온 일을 파트너 브랜드의 성장에 씁니다.</p>
+    <div class="body caps rv">
+      <div><span class="en">Branding &amp; Marketing</span><b>브랜드를 알려요</b><span class="big">71.4%<small>뉴스레터 평균 오픈율</small></span><p>1,000명+ 커뮤니티 뉴스레터, 브랜드 콘텐츠, 고객 커뮤니티를 운영했어요.</p></div>
+      <div><span class="en">Community Building</span><b>커뮤니티를 만들어요</b><span class="big">1,000명+<small>창업가 커뮤니티</small></span><p>창업가 커뮤니티를 초기부터 함께 만들고, 기업 고객 커뮤니티를 기획했어요.</p></div>
+      <div><span class="en">Digital Experience</span><b>디지털 경험을 설계해요</b><span class="big">UX/UI</span><p>UI/UX 디자인 전공. 서비스 기획과 AI 프로덕트 개발 경험이 있어요.</p></div>
+      <div><span class="en">Business Development</span><b>사업을 발굴하고 팔아요</b><span class="big">B2U · B2B</span><p>대학 대상 AI · 창업 교육 사업을 발굴부터 운영까지 맡고, 대리점 계약 영업을 했어요.</p></div>
+      <div><span class="en">Education &amp; Events</span><b>교육과 행사를 이끌어요</b><span class="big">300회+<small>모더레이팅 · 사회</small></span><p>교육 프로그램을 기획하고, 베트남 대학생 대상 부트캠프에서 영어로 강의했어요.</p></div>
+      <div><span class="en">Movement</span><b>움직임을 가르쳐요</b><span class="big">10년+<small>운동 경력</small></span><p>발레 6년, 웨이트 트레이닝 10년 등 다양한 운동 경험. 영어로도 지도해요.</p><p>2019년 대학 여성 운동 커뮤니티, 2023년 메타버스 온라인 운동 세션도 직접 운영했어요.</p></div>
+    </div>
+    <a class="more2" href="#founder">대표 소개 보기 →</a>
   </div>
 </section>
 
@@ -394,6 +403,18 @@ br.m{display:none}
       </ol>
     </div>
     <ol class="steps" aria-label="진행 순서"><li>사전 미팅</li><li>맞춤 기획</li><li>프로그램 진행</li><li>결과 리포트</li></ol>
+    <div class="voices">
+      <h3>수업이 끝나면, 이런 말이 나와요</h3>
+      <ul>
+        <li>“짧은 시간 운동이 많이 된 거 같아요”</li>
+        <li>“잡생각이 없어졌다”</li>
+        <li>“에너지를 얻었다”</li>
+        <li>“다시 무언가를 잘 해보고 싶은 용기를 얻었다”</li>
+      </ul>
+      <p>수업이 끝난 뒤 참여자들이 남긴 말이에요.</p>
+    </div>
+    <details class="fold">
+      <summary>진행 조건 · 후기 더 보기</summary>
     <div class="facts">
       <div><span>시간</span><b>1시간 ~ 여러 회차</b></div>
       <div><span>장소</span><b>회의실 · 교실 · 모임 공간</b></div>
@@ -401,20 +422,13 @@ br.m{display:none}
       <div><span>언어</span><b>한국어 · 영어</b></div>
       <div><span>인원</span><b>규모에 맞춰 조정</b></div>
     </div>
-    <div class="voices">
-      <h3>수업이 끝나면, 이런 말이 나와요</h3>
-      <ul>
-        <li>“짧은 시간 운동이 많이 된 거 같아요”</li>
+      <ul class="morev">
         <li>“관절이 어디 있는지 알았다”</li>
-        <li>“잡생각이 없어졌다”</li>
         <li>“코어에 힘이 들어가니까 다시 운동하고 싶다”</li>
-        <li>“에너지를 얻었다”</li>
         <li>“재밌다”</li>
         <li>“도전했다”</li>
-        <li>“다시 무언가를 잘 해보고 싶은 용기를 얻었다”</li>
       </ul>
-      <p>수업이 끝난 뒤 참여자들이 남긴 말이에요.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -428,15 +442,6 @@ br.m{display:none}
     <div class="body">
       <div class="cat">
         <h3>Brand &amp; Space Collaboration <span>브랜드 · 공간 협업</span></h3>
-        <article class="proj rv">
-          <button class="ph" type="button" data-album="jeju"><img src="../assets/v2/gallery/jeju03.jpg" alt="제주 에가톳 라이브러리 클래스 현장" loading="lazy"><span>사진 11장</span></button>
-          <div>
-            <p class="meta">2026 · 에가톳 라이브러리 (제주)</p>
-            <h4>움직임 끝에 만나는 나 in 제주</h4>
-            <p class="sum">몸을 깨우는 움직임 뒤에, 한 해를 글로 돌아보는 회고 클래스.</p>
-            <dl><dt>대상</dt><dd>제주 웰니스 공간을 찾은 참여자</dd><dt>기획 의도</dt><dd>한 해의 끝에서 몸과 마음을 함께 정리하는 시간</dd><dt>경험</dt><dd>움직임으로 몸을 깨운 뒤, 한 해의 생각과 감정을 글로 쓰고 함께 나눔</dd></dl>
-          </div>
-        </article>
         <article class="proj rv">
           <button class="ph" type="button" data-album="aywa"><img src="../assets/v2/gallery/photo19.jpg" alt="판교 AYWA 협업 클래스 현장" loading="lazy"><span>사진 7장</span></button>
           <div>
@@ -455,8 +460,16 @@ br.m{display:none}
             <dl><dt>범위</dt><dd>브랜드 전략 · 홈페이지 · UX/UI</dd></dl>
           </div>
         </article>
+        <article class="proj rv">
+          <button class="ph" type="button" data-album="jeju"><img src="../assets/v2/gallery/jeju03.jpg" alt="제주 에가톳 라이브러리 클래스 현장" loading="lazy"><span>사진 11장</span></button>
+          <div>
+            <p class="meta">2026 · 에가톳 라이브러리 (제주)</p>
+            <h4>움직임 끝에 만나는 나 in 제주</h4>
+            <p class="sum">몸을 깨우는 움직임 뒤에, 한 해를 글로 돌아보는 회고 클래스.</p>
+            <dl><dt>대상</dt><dd>제주 웰니스 공간을 찾은 참여자</dd><dt>기획 의도</dt><dd>한 해의 끝에서 몸과 마음을 함께 정리하는 시간</dd><dt>경험</dt><dd>움직임으로 몸을 깨운 뒤, 한 해의 생각과 감정을 글로 쓰고 함께 나눔</dd></dl>
+          </div>
+        </article>
       </div>
-
       <div class="cat">
         <h3>Wellness Experiences <span>웰니스 경험</span></h3>
         <article class="proj rv">
@@ -468,6 +481,11 @@ br.m{display:none}
             <dl><dt>대상</dt><dd>한국에 사는 외국인</dd><dt>기획 의도</dt><dd>명절을 앞두고 서로 연결되는 시간</dd><dt>경험</dt><dd>영어로 진행한 움직임 클래스와 식사 네트워킹</dd></dl>
           </div>
         </article>
+      </div>
+      <details class="fold">
+        <summary>프로젝트 · 현장 영상 더 보기</summary>
+      <div class="cat">
+        <h3>Wellness Experiences <span>웰니스 경험</span></h3>
         <article class="proj rv">
           <button class="ph" type="button" data-album="small"><img src="../assets/v2/gallery/photo04.jpg" alt="한국인 대상 소그룹 움직임 클래스 현장" loading="lazy"><span>사진 6장</span></button>
           <div>
@@ -478,7 +496,6 @@ br.m{display:none}
           </div>
         </article>
       </div>
-
       <div class="cat">
         <h3>Education &amp; Community <span>교육 · 커뮤니티</span></h3>
         <article class="proj rv">
@@ -491,7 +508,6 @@ br.m{display:none}
           </div>
         </article>
       </div>
-
       <div class="vids">
         <h3>현장 영상</h3>
         <div class="vgrid">
@@ -501,6 +517,7 @@ br.m{display:none}
           <video src="../assets/portfolio/video3.mp4" poster="../assets/portfolio/video3.jpg" controls playsinline preload="none" aria-label="수업 영상 4"></video>
         </div>
       </div>
+      </details>
     </div>
   </div>
 </section>
@@ -531,16 +548,18 @@ br.m{display:none}
       </div>
     </div>
 
-    <div class="body caps rv">
-      <div><span class="en">Community Building</span><b>커뮤니티를 만들어요</b><span class="big">1,000명+<small>창업가 커뮤니티</small></span><p>창업가 커뮤니티를 초기부터 함께 만들고, 기업 고객 커뮤니티를 기획했어요.</p></div>
-      <div><span class="en">Business Development</span><b>사업을 발굴하고 팔아요</b><span class="big">B2U · B2B</span><p>대학 대상 AI · 창업 교육 사업을 발굴부터 운영까지 맡고, 대리점 계약 영업을 했어요.</p></div>
-      <div><span class="en">Branding &amp; Marketing</span><b>브랜드를 알려요</b><span class="big">71.4%<small>뉴스레터 평균 오픈율</small></span><p>1,000명+ 커뮤니티 뉴스레터, 브랜드 콘텐츠, 고객 커뮤니티를 운영했어요.</p></div>
-      <div><span class="en">Education &amp; Events</span><b>교육과 행사를 이끌어요</b><span class="big">300회+<small>모더레이팅 · 사회</small></span><p>교육 프로그램을 기획하고, 베트남 대학생 대상 부트캠프에서 영어로 강의했어요.</p></div>
-      <div><span class="en">Digital Experience</span><b>디지털 경험을 설계해요</b><span class="big">UX/UI</span><p>UI/UX 디자인 전공. 서비스 기획과 AI 프로덕트 개발 경험이 있어요.</p></div>
-      <div><span class="en">Movement</span><b>움직임을 가르쳐요</b><span class="big">10년+<small>운동 경력</small></span><p>발레 6년, 웨이트 트레이닝 10년 등 다양한 운동 경험. 영어로도 지도해요.</p><p>2019년 대학 여성 운동 커뮤니티, 2023년 메타버스 온라인 운동 세션도 직접 운영했어요.</p></div>
+
+
+
+    <div class="quote">
+      <p>“She could sell Moncler in the desert.”</p>
+      <span>사막에서도 몽클레어를 팔 사람. 함께 일했던 대표님이 해주신 말이에요.</span>
     </div>
 
-    <div class="sub2">
+    <details class="more">
+      <summary>경력 · 자격 · 운동 이력 · 학력 · 연재 더 보기</summary>
+      <div class="in">
+        <div class="sub2 in2">
       <h3>이전 경력<small>소밍랩 창업 전, 회사에서 쌓은 경험이에요.</small></h3>
       <ul class="jobs">
         <li><span class="when">2026</span><span class="org">멋쟁이사자처럼<small>B2U 사업개발</small></span><p>대학 대상 AI · 창업 교육 사업의 발굴부터 운영까지</p></li>
@@ -549,8 +568,7 @@ br.m{display:none}
         <li><span class="when">2022</span><span class="org">(주)라이너스<small>전략기획</small></span><p>서비스 기획과 사업 제안서 작성</p></li>
       </ul>
     </div>
-
-    <div class="sub2">
+        <div class="sub2 in2">
       <h3>회사 밖에서 해 온 일</h3>
       <div class="side">
         <div><b>300명</b><span>관객 앞 모더레이팅 · 행사 사회</span></div>
@@ -559,15 +577,6 @@ br.m{display:none}
         <div><b>3개</b><span>직접 만든 유튜브 채널</span></div>
       </div>
     </div>
-
-    <div class="quote">
-      <p>“She could sell Moncler in the desert.”</p>
-      <span>사막에서도 몽클레어를 팔 사람. 함께 일했던 대표님이 해주신 말이에요.</span>
-    </div>
-
-    <details class="more">
-      <summary>자격 · 운동 이력 · 운동 커뮤니티 · 학력 · 연재 더 보기</summary>
-      <div class="in">
         <div><b>자격</b><p>Barre Method Certified Instructor · 2026, 영어로 지도하는 과정으로 취득</p></div>
         <div><b>운동 이력</b><p>어릴 때 6년 동안 발레를 했고, 미국에서 고등학교를 다니며 치어댄스팀과 육상부 단거리 선수로 뛰었어요.</p>
           <div class="chips"><span>발레 6년</span><span>웨이트 트레이닝 10년</span><span>필라테스</span><span>F45 · 팀버핏</span><span>복싱</span><span>수영</span><span>축구</span><span>조정</span><span>치어댄스</span><span>육상 단거리</span></div></div>
@@ -596,12 +605,12 @@ br.m{display:none}
     <h2>어떤 이야기든,<br>편하게 시작해 보세요<span class="dot">.</span></h2>
     <p class="lead">아직 구체적이지 않은 아이디어도 좋아요. 문의 유형을 골라 주시면 더 빠르게 답변드릴게요.</p>
     <div class="body ctypes rule rv">
-      <div><span class="num">01</span><b>웰니스 프로그램 · 기업 · 기관 출강</b><p>워크숍, 사내 행사, 교원 연수, 소그룹 클래스</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EC%9B%B0%EB%8B%88%EC%8A%A4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
+      <div><span class="num">01</span><b>브랜드 전략 · 웹사이트 · AI 검색 마케팅</b><p>브랜드 전략, 홈페이지 · UX/UI, GEO</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%A0%84%EB%9E%B5%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
       <div><span class="num">02</span><b>브랜드 협업 · 커뮤니티 기획</b><p>협업 클래스, 브랜드 행사, 고객 커뮤니티</p>
         <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
-      <div><span class="num">03</span><b>브랜드 전략 · 웹사이트 · AI 검색 마케팅</b><p>브랜드 전략, 홈페이지 · UX/UI, GEO</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%A0%84%EB%9E%B5%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
+      <div><span class="num">03</span><b>웰니스 프로그램 · 기업 · 기관 출강</b><p>워크숍, 사내 행사, 교원 연수, 소그룹 클래스</p>
+        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EC%9B%B0%EB%8B%88%EC%8A%A4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
     </div>
     <div class="clinks">
       <a href="mailto:soaminglab@gmail.com"><small>이메일</small><b>soaminglab@gmail.com</b></a>
