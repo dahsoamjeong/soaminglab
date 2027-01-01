@@ -30,15 +30,16 @@ lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x;if(Math
 (()=>{
 const root=document.documentElement;root.classList.remove("nojs");root.classList.add("js");
 if(!("IntersectionObserver" in window)){document.querySelectorAll(".hl > *").forEach(e=>e.classList.add("on"));document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));return;}
-const mid=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  [...e.target.parentElement.children].forEach(c=>c.classList.toggle("on",c===e.target));
-}),{rootMargin:"-45% 0px -45% 0px"});
-document.querySelectorAll(".hl > *").forEach(e=>mid.observe(e));
-/* light the first item until scrolling reaches the list */
-document.querySelectorAll(".hl").forEach(l=>{
-  const first=l.firstElementChild;if(first)first.classList.add("on");
-});
+/* light the item closest to the middle of the screen; computed on every scroll frame so no item is skipped */
+const lists=[...document.querySelectorAll(".hl")];
+let ticking=false;
+const update=()=>{ticking=false;const c=innerHeight/2;
+  lists.forEach(l=>{const kids=[...l.children];if(!kids.length)return;
+    let best=kids[0],bd=Infinity;
+    kids.forEach(k=>{const r=k.getBoundingClientRect();const d=r.top>c?r.top-c:(r.bottom<c?c-r.bottom:0);if(d<bd){bd=d;best=k;}});
+    kids.forEach(k=>k.classList.toggle("on",k===best));});};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);update();
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target);}}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".rv").forEach(e=>rv.observe(e));
 })();
