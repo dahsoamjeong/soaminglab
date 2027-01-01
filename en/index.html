@@ -222,7 +222,7 @@ details.more .in b{color:var(--ink)}
 .ctypes b{font-size:20px;font-weight:700;line-height:1.4}
 .ctypes p{font-size:16px;color:var(--sub)}
 .cta-row{margin-top:clamp(36px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
-.side div:nth-child(4n+1){padding-left:0;border-left:0}
+@media(min-width:721px){.in2 .side{grid-template-columns:repeat(3,minmax(0,1fr))}.in2 .side div:nth-child(3n+1){padding-left:0;border-left:0}.in2 .side div:nth-child(3n+2),.in2 .side div:nth-child(3n+3){padding-left:20px;border-left:1px solid var(--line)}}
 .clinks{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .clinks a{padding:20px 16px 20px 0;text-decoration:none}
 .clinks a+a{padding-left:16px;border-left:1px solid var(--line)}
@@ -431,7 +431,7 @@ p,dd,li{text-wrap:pretty}
       <div><span class="en">Digital Experience</span><b>I design digital experiences</b><span class="big">UX/UI</span><p>Studied UI/UX design, with hands-on experience in service planning and AI product development.</p></div>
       <div><span class="en">Business Development</span><b>I find and win new business</b><span class="big">B2U · B2B</span><p>Took university AI and startup education programs from first pitch to delivery, and closed dealer contracts in sales.</p></div>
       <div><span class="en">Education &amp; Events</span><b>I lead programs and events</b><span class="big">300+<small>sessions moderated &amp; hosted</small></span><p>Designed education programs and taught university students in English at a bootcamp in Vietnam.</p></div>
-      <div><span class="en">Movement</span><b>I teach movement</b><span class="big">10+ yrs<small>of training</small></span><p>Six years of ballet, ten of weight training and plenty more. I teach in English, too.</p><p>I also ran a women’s workout community at university in 2019 and online metaverse workout sessions in 2023.</p></div>
+      <div><span class="en">Movement</span><b>I teach movement</b><span class="big">10+ yrs<small>of training</small></span><p>Six years of ballet, ten of weight training and plenty more. I teach in English, too.</p></div>
     </div>
     <a class="more2" href="#founder">Meet the founder →</a>
   </div>
@@ -622,12 +622,10 @@ p,dd,li{text-wrap:pretty}
         <div class="sub2 in2">
       <h3>Outside of work</h3>
       <div class="side">
-        <div><b>300</b><span>people in the audience at events I moderated and hosted</span></div>
         <div><b>60</b><span>people who paid to read my thinking: an 80-page monthly letter</span></div>
         <div><b>2 yrs</b><span>of high school in the US, after winning my parents over with early-morning English classes and a “life plan” deck I made</span></div>
         <div><b>30</b><span>people on the team I led to a competition grand prize</span></div>
-        <div><b>First</b><span>women’s workout class on campus: 24 women, six months</span></div>
-        <div><b>20</b><span>university students I taught in English in Vietnam</span></div>
+        <div><b>First</b><span>women’s workout class on campus, “Girls, Let’s Workout”: 24 women, six months</span></div>
         <div><b>2×</b><span>year-over-year sales in a part-time sales job</span></div>
         <div><b>3</b><span>YouTube channels I started</span></div>
       </div>
@@ -635,8 +633,7 @@ p,dd,li{text-wrap:pretty}
         <div><b>Certification</b><p>Barre Method Certified Instructor · 2026, trained and certified in English</p></div>
         <div><b>Training background</b><p>Six years of ballet as a kid, then cheer team and sprinting on the track team at high school in the U.S.</p>
           <div class="chips"><span>Ballet, 6 yrs</span><span>Weight training, 10 yrs</span><span>Pilates</span><span>F45 · Timberfit</span><span>Boxing</span><span>Swimming</span><span>Soccer</span><span>Rowing</span><span>Cheerleading</span><span>Sprinting</span></div></div>
-        <div><b>Workout communities &amp; sessions I ran</b>
-          <p>2019 · <b>Girls, Let’s Workout</b> · 24 women at university, weekly sculpt and mat Pilates for six months</p>
+        <div><b>Online workout sessions</b>
           <p>2023 · <b>Metaverse workout sessions</b> · Mat Pilates joined from home through Spatial and Zoom</p></div>
         <div><b>Education</b><p>Handong Global University, School of ICT Entrepreneurship · UI/UX Design (2018 – 2022) · Private high school, Georgia, USA</p></div>
         <div><b>“A wellness instructor?” Instagram series (in Korean)</b><p>The story of leaving a steady paycheck to start a wellness business</p>

@@ -222,7 +222,7 @@ details.more .in b{color:var(--ink)}
 .ctypes b{font-size:20px;font-weight:700;line-height:1.4}
 .ctypes p{font-size:16px;color:var(--sub)}
 .cta-row{margin-top:clamp(36px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
-.side div:nth-child(4n+1){padding-left:0;border-left:0}
+@media(min-width:721px){.in2 .side{grid-template-columns:repeat(3,minmax(0,1fr))}.in2 .side div:nth-child(3n+1){padding-left:0;border-left:0}.in2 .side div:nth-child(3n+2),.in2 .side div:nth-child(3n+3){padding-left:20px;border-left:1px solid var(--line)}}
 .clinks{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .clinks a{padding:20px 16px 20px 0;text-decoration:none}
 .clinks a+a{padding-left:16px;border-left:1px solid var(--line)}
@@ -420,7 +420,7 @@ br.m{display:none}
       <div><span class="en">Digital Experience</span><b>디지털 경험을 설계해요</b><span class="big">UX/UI</span><p>UI/UX 디자인 전공. 서비스 기획과 AI 프로덕트 개발 경험이 있어요.</p></div>
       <div><span class="en">Business Development</span><b>사업을 발굴하고 팔아요</b><span class="big">B2U · B2B</span><p>대학 대상 AI · 창업 교육 사업을 발굴부터 운영까지 맡고, 대리점 계약 영업을 했어요.</p></div>
       <div><span class="en">Education &amp; Events</span><b>교육과 행사를 이끌어요</b><span class="big">300회+<small>모더레이팅 · 사회</small></span><p>교육 프로그램을 기획하고, 베트남 대학생 대상 부트캠프에서 영어로 강의했어요.</p></div>
-      <div><span class="en">Movement</span><b>움직임을 가르쳐요</b><span class="big">10년+<small>운동 경력</small></span><p>발레 6년, 웨이트 트레이닝 10년 등 다양한 운동 경험. 영어로도 지도해요.</p><p>2019년 대학 여성 운동 커뮤니티, 2023년 메타버스 온라인 운동 세션도 직접 운영했어요.</p></div>
+      <div><span class="en">Movement</span><b>움직임을 가르쳐요</b><span class="big">10년+<small>운동 경력</small></span><p>발레 6년, 웨이트 트레이닝 10년 등 다양한 운동 경험. 영어로도 지도해요.</p></div>
     </div>
     <a class="more2" href="#founder">대표 소개 보기 →</a>
   </div>
@@ -611,12 +611,10 @@ br.m{display:none}
         <div class="sub2 in2">
       <h3>회사 밖에서 해 온 일</h3>
       <div class="side">
-        <div><b>300명</b><span>관객 앞에서 진행한<br>모더레이팅 · 행사 사회</span></div>
         <div><b>60명</b><span>제 생각을 돈 내고 산 사람들<br>매달 80쪽 유료 레터</span></div>
         <div><b>2년</b><span>새벽 영어학원과 직접 만든 ‘인생 PPT’로 부모님을 설득해 떠난 미국 고등학교 유학</span></div>
         <div><b>30명</b><span>팀을 이끌고 받은<br>공모전 대상</span></div>
-        <div><b>최초</b><span>교내 첫 여성 운동 클래스<br>24명 · 6개월</span></div>
-        <div><b>20명</b><span>베트남 대학생에게<br>영어로 강의</span></div>
+        <div><b>최초</b><span>교내 첫 여성 운동 클래스<br>‘Girls, Let’s Workout’ · 24명 · 6개월</span></div>
         <div><b>2배</b><span>영업 아르바이트<br>전년 대비 매출</span></div>
         <div><b>3개</b><span>직접 만든<br>유튜브 채널</span></div>
       </div>
@@ -624,8 +622,7 @@ br.m{display:none}
         <div><b>자격</b><p>Barre Method Certified Instructor · 2026, 영어로 지도하는 과정으로 취득</p></div>
         <div><b>운동 이력</b><p>어릴 때 6년 동안 발레를 했고, 미국에서 고등학교를 다니며 치어댄스팀과 육상부 단거리 선수로 뛰었어요.</p>
           <div class="chips"><span>발레 6년</span><span>웨이트 트레이닝 10년</span><span>필라테스</span><span>F45 · 팀버핏</span><span>복싱</span><span>수영</span><span>축구</span><span>조정</span><span>치어댄스</span><span>육상 단거리</span></div></div>
-        <div><b>운동 커뮤니티 · 세션 운영</b>
-          <p>2019 · <b>Girls, Let’s Workout</b> · 대학 여성 24명과 6개월 동안 매주 스컬프트 · 매트 필라테스</p>
+        <div><b>온라인 운동 세션</b>
           <p>2023 · <b>메타버스 온라인 운동 세션</b> · Spatial과 Zoom으로 각자 집에서 함께한 매트 필라테스</p></div>
         <div><b>학력</b><p>한동대학교 ICT창업학부 · UI UX 디자인 전공 (2018 – 2022) · 미국 Georgia주 사립 고등학교 졸업</p></div>
         <div><b>“웰니스 강사요?” 인스타그램 연재</b><p>안정적인 월급을 내려놓고 웰니스 창업을 시작한 이야기</p>
