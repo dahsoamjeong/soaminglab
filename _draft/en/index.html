@@ -275,8 +275,17 @@ br.m{display:none}
   .clinks a,.clinks a+a{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
   .clinks a:last-child{border-bottom:0}
 }
-.hero h1{font-size:clamp(32px,4.4vw,58px);max-width:18em}
+/* English typography: looser tracking, balanced line breaks */
 body{word-break:normal}
+.hero h1{font-size:clamp(30px,3.5vw,46px);line-height:1.18;letter-spacing:-.022em;max-width:none}
+.hero h1 .ln{display:block;text-wrap:balance}
+.hero h1 .ln+.ln{margin-top:.12em}
+.sec h2,.philo h2{letter-spacing:-.02em;line-height:1.22}
+h1,h2,h3,h4,q,.nlist b,.philo .end{text-wrap:balance}
+p,dd,li{text-wrap:pretty}
+.hero .lead,.sec .lead{line-height:1.65}
+.three q{letter-spacing:-.01em}
+.proj h4,.caps b,.grid4 b{letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -294,7 +303,7 @@ body{word-break:normal}
 <header class="hero" id="top">
   <div class="wrap">
     <p class="id"><b>SOAMING LAB<span class="dot">.</span></b><span>Move to Find Yourself.</span></p>
-    <h1>We use wellness to bring people back to life, and connect great wellness brands with the people who need them<span class="dot">.</span></h1>
+    <h1><span class="ln">Bringing people back to life with wellness<span class="dot">.</span></span> <span class="ln">Connecting great wellness brands to the world<span class="dot">.</span></span></h1>
     <p class="lead">We partner with companies that want their teams recharged, wellness brands that want more people to discover them, and spaces that need a reason for people to show up. From the first idea to the day itself.</p>
     <div class="btns">
       <a class="btn p" href="#people">Explore experiences <span aria-hidden="true">→</span></a>
