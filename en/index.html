@@ -102,7 +102,12 @@ nav .mnav{display:none}
 .partners .pl{font-size:20px;font-weight:700}
 .partners ul{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}
 .partners li{font-size:18px;font-weight:700;color:#9a9a9a;letter-spacing:-.01em;white-space:nowrap}
-.partners li img{height:32px;width:auto;filter:grayscale(1);opacity:.7}
+.partners ul{gap:22px 40px}
+.partners li img{height:52px;width:auto;filter:grayscale(1);opacity:.72;transition:filter .2s,opacity .2s}
+.partners li.w img{height:28px}
+.partners li.ccb img{height:36px}
+.partners li.fx img{height:20px}
+.partners li:hover img{filter:none;opacity:1}
 
 /* who: 3 columns */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -306,6 +311,10 @@ br.m{display:none}
   .partners{grid-template-columns:1fr;gap:16px}
   .partners ul{gap:12px 24px}
   .partners li{font-size:16px}
+  .partners li img{height:42px}
+  .partners li.w img{height:22px}
+  .partners li.ccb img{height:30px}
+  .partners li.fx img{height:16px}
   .three,.two,.ctypes{grid-template-columns:1fr}
   .three > div,.three > div+div,.ctypes > div,.ctypes > div+div{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
   .two > div:first-child{padding-right:0;border-right:0;padding-bottom:40px}
@@ -376,7 +385,18 @@ p,dd,li{text-wrap:pretty}
     <div class="partners" aria-label="Worked with">
       <p class="pl">Worked with</p>
       <ul>
-        <li>METES</li><li>Spatial</li><li>Songil Elementary School</li><li>Handong Global University</li><li>egattoc wellness</li><li>aywa</li><li>Vital Vibe Studio</li><li>crycheeseburger</li><li>conchwear</li><li>DANP</li><li>FIXNESS</li><li>Crazy Health</li>
+        <li class="c"><img src="../assets/v3/logos/aywa.png" alt="aywa" title="aywa" loading="lazy" decoding="async"></li>
+        <li class="c"><img src="../assets/v3/logos/conch.png" alt="conchwear" title="conchwear" loading="lazy" decoding="async"></li>
+        <li class="t">Crazy Health</li>
+        <li class="w ccb"><img src="../assets/v3/logos/crycheeseburger.png" alt="crycheeseburger" title="crycheeseburger" loading="lazy" decoding="async"></li>
+        <li class="w"><img src="../assets/v3/logos/danp.png" alt="DANP" title="DANP" loading="lazy" decoding="async"></li>
+        <li class="c"><img src="../assets/v3/logos/egattoc.png" alt="egattoc wellness" title="egattoc wellness" loading="lazy" decoding="async"></li>
+        <li class="w fx"><img src="../assets/v3/logos/fixness.png" alt="FIXNESS" title="FIXNESS" loading="lazy" decoding="async"></li>
+        <li class="c"><img src="../assets/v3/logos/metes.png" alt="METES Institute" title="METES Institute" loading="lazy" decoding="async"></li>
+        <li class="w"><img src="../assets/v3/logos/spatial.png" alt="Spatial" title="Spatial" loading="lazy" decoding="async"></li>
+        <li class="c"><img src="../assets/v3/logos/vitalvibe.png" alt="Vital Vibe Studio" title="Vital Vibe Studio" loading="lazy" decoding="async"></li>
+        <li class="c"><img src="../assets/v3/logos/songil.png" alt="Songil Elementary School" title="Songil Elementary School" loading="lazy" decoding="async"></li>
+        <li class="c"><img src="../assets/v3/logos/hgu.png" alt="Handong Global University" title="Handong Global University" loading="lazy" decoding="async"></li>
       </ul>
     </div>
   </div>
