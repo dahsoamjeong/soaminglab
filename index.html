@@ -221,8 +221,8 @@ details.more .in b{color:var(--ink)}
 .ctypes > div+div{padding-left:30px;border-left:1px solid var(--line)}
 .ctypes b{font-size:20px;font-weight:700;line-height:1.4}
 .ctypes p{font-size:16px;color:var(--sub)}
-.ctypes .go{margin-top:auto;padding-top:10px;display:flex;gap:20px;font-size:15px;font-weight:600}
-.ctypes .go a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.cta-row{margin-top:clamp(36px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.side div:nth-child(4n+1){padding-left:0;border-left:0}
 .clinks{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .clinks a{padding:20px 16px 20px 0;text-decoration:none}
 .clinks a+a{padding-left:16px;border-left:1px solid var(--line)}
@@ -245,8 +245,10 @@ details.fold .facts{margin-top:0}
 .worry{margin-top:14px;font-size:17px;font-weight:600;color:var(--sub)}
 .more2{display:inline-block;margin-top:28px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink)}
 nav .links a.cta{color:#fff!important;background:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600}
-.in2 .jobs li{grid-template-columns:110px 200px 1fr}
+@media(min-width:1025px){.in2 .jobs li{grid-template-columns:110px 200px 1fr}}
+details.more .in > *{min-width:0}
 .in2 .side b{font-size:22px}
+.in2 .side span{line-height:1.55}
 
 /* sticky numbered list */
 .stick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -395,7 +397,7 @@ br.m{display:none}
         <p class="worry">“공간은 준비됐는데, 사람이 찾아올 이유가 필요해요.”</p>
         <ul class="list hl">
           <li><div><b>몸을 깨우고, 나를 돌아보는 시간</b><span>움직임 · 글쓰기 · 자기 이해를 잇는 자체 웰니스 프로그램</span></div></li>
-          <li><div><b>굳은 몸을 풀어주는 스트레칭</b><span>스트레칭 프로그램</span></div></li>
+          <li><div><b>굳은 몸을 풀어주는 어시스트레치</b><span>어시스트레치(Assistretch) 스트레칭 프로그램</span></div></li>
           <li><div><b>브랜드 · 공간과 함께 여는 클래스</b><span>좋은 공간과 제품을 사람들이 직접 경험하는 원데이 클래스</span></div></li>
           <li><div><b>언어와 국적을 넘어 연결되는 자리</b><span>영어로 진행하는 움직임 클래스와 식사 네트워킹</span></div></li>
           <li><div><b>일상에서 이어지는 웰니스</b><span>커뮤니티 및 라이프스타일 콘텐츠</span></div><span class="tag">준비 중</span></li>
@@ -609,10 +611,14 @@ br.m{display:none}
         <div class="sub2 in2">
       <h3>회사 밖에서 해 온 일</h3>
       <div class="side">
-        <div><b>300명</b><span>관객 앞 모더레이팅 · 행사 사회</span></div>
-        <div><b>30명</b><span>팀을 이끌고 받은 공모전 대상</span></div>
-        <div><b>20명</b><span>베트남 대학생 대상 영어 강의</span></div>
-        <div><b>3개</b><span>직접 만든 유튜브 채널</span></div>
+        <div><b>300명</b><span>관객 앞에서 진행한<br>모더레이팅 · 행사 사회</span></div>
+        <div><b>60명</b><span>제 생각을 돈 내고 산 사람들<br>매달 80쪽 유료 레터</span></div>
+        <div><b>2년</b><span>새벽 영어학원과 직접 만든 ‘인생 PPT’로 부모님을 설득해 떠난 미국 고등학교 유학</span></div>
+        <div><b>30명</b><span>팀을 이끌고 받은<br>공모전 대상</span></div>
+        <div><b>최초</b><span>교내 첫 여성 운동 클래스<br>24명 · 6개월</span></div>
+        <div><b>20명</b><span>베트남 대학생에게<br>영어로 강의</span></div>
+        <div><b>2배</b><span>영업 아르바이트<br>전년 대비 매출</span></div>
+        <div><b>3개</b><span>직접 만든<br>유튜브 채널</span></div>
       </div>
     </div>
         <div><b>자격</b><p>Barre Method Certified Instructor · 2026, 영어로 지도하는 과정으로 취득</p></div>
@@ -641,14 +647,15 @@ br.m{display:none}
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2>어떤 이야기든,<br>편하게 시작해 보세요<span class="dot">.</span></h2>
-    <p class="lead">아직 구체적이지 않은 아이디어도 좋아요. 문의 유형을 골라 주시면 더 빠르게 답변드릴게요.</p>
+    <p class="lead">아직 구체적이지 않은 아이디어도 좋아요. 아래와 같은 이야기를 나눠요. 어떤 주제든 문의 폼 하나로 남겨 주세요.</p>
     <div class="body ctypes rule rv">
-      <div><span class="num">01</span><b>브랜드 전략 · 웹사이트 · AI 검색 마케팅</b><p>브랜드 전략, 홈페이지 · UX/UI, GEO</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%EC%A0%84%EB%9E%B5%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
-      <div><span class="num">02</span><b>브랜드 협업 · 커뮤니티 기획</b><p>협업 클래스, 브랜드 행사, 고객 커뮤니티</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EB%B8%8C%EB%9E%9C%EB%93%9C%20%ED%98%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
-      <div><span class="num">03</span><b>웰니스 프로그램 · 기업 · 기관 출강</b><p>워크숍, 사내 행사, 교원 연수, 소그룹 클래스</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼</a><a href="mailto:soaminglab@gmail.com?subject=%5B%EC%9B%B0%EB%8B%88%EC%8A%A4%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AC%B8%EC%9D%98%5D">이메일</a></div></div>
+      <div><span class="num">01</span><b>브랜드 전략 · 웹사이트 · AI 검색 마케팅</b><p>브랜드 전략, 홈페이지 · UX/UI, GEO</p></div>
+      <div><span class="num">02</span><b>브랜드 협업 · 커뮤니티 기획</b><p>협업 클래스, 브랜드 행사, 고객 커뮤니티</p></div>
+      <div><span class="num">03</span><b>웰니스 프로그램 · 기업 · 기관 출강</b><p>워크숍, 사내 행사, 교원 연수, 소그룹 클래스</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn p" href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">문의 폼 작성하기 <span aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:soaminglab@gmail.com">이메일 보내기</a>
     </div>
     <div class="clinks">
       <a href="mailto:soaminglab@gmail.com"><small>이메일</small><b>soaminglab@gmail.com</b></a>

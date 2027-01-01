@@ -221,8 +221,8 @@ details.more .in b{color:var(--ink)}
 .ctypes > div+div{padding-left:30px;border-left:1px solid var(--line)}
 .ctypes b{font-size:20px;font-weight:700;line-height:1.4}
 .ctypes p{font-size:16px;color:var(--sub)}
-.ctypes .go{margin-top:auto;padding-top:10px;display:flex;gap:20px;font-size:15px;font-weight:600}
-.ctypes .go a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.cta-row{margin-top:clamp(36px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.side div:nth-child(4n+1){padding-left:0;border-left:0}
 .clinks{margin-top:clamp(44px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .clinks a{padding:20px 16px 20px 0;text-decoration:none}
 .clinks a+a{padding-left:16px;border-left:1px solid var(--line)}
@@ -245,8 +245,10 @@ details.fold .facts{margin-top:0}
 .worry{margin-top:14px;font-size:17px;font-weight:600;color:var(--sub)}
 .more2{display:inline-block;margin-top:28px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink)}
 nav .links a.cta{color:#fff!important;background:var(--ink);border-radius:999px;padding:7px 16px;font-weight:600}
-.in2 .jobs li{grid-template-columns:110px 200px 1fr}
+@media(min-width:1025px){.in2 .jobs li{grid-template-columns:110px 200px 1fr}}
+details.more .in > *{min-width:0}
 .in2 .side b{font-size:22px}
+.in2 .side span{line-height:1.55}
 
 /* sticky numbered list */
 .stick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -406,7 +408,7 @@ p,dd,li{text-wrap:pretty}
         <p class="worry">“The space is ready. We just need a reason for people to come.”</p>
         <ul class="list hl">
           <li><div><b>Move your body, check in with yourself</b><span>Our own programs that connect movement, writing and self-understanding</span></div></li>
-          <li><div><b>Stretch out the stiffness</b><span>Stretching programs</span></div></li>
+          <li><div><b>Stretch out the stiffness with Assistretch</b><span>Assistretch stretching program</span></div></li>
           <li><div><b>Classes hosted with brands and spaces</b><span>One-day classes where people get to try great spaces and products for themselves</span></div></li>
           <li><div><b>Connection across languages and cultures</b><span>Movement classes in English, followed by dinner and conversation</span></div></li>
           <li><div><b>Wellness that sticks</b><span>Community and lifestyle content for everyday life</span></div><span class="tag">Coming soon</span></li>
@@ -621,8 +623,12 @@ p,dd,li{text-wrap:pretty}
       <h3>Outside of work</h3>
       <div class="side">
         <div><b>300</b><span>people in the audience at events I moderated and hosted</span></div>
+        <div><b>60</b><span>people who paid to read my thinking: an 80-page monthly letter</span></div>
+        <div><b>2 yrs</b><span>of high school in the US, after winning my parents over with early-morning English classes and a “life plan” deck I made</span></div>
         <div><b>30</b><span>people on the team I led to a competition grand prize</span></div>
+        <div><b>First</b><span>women’s workout class on campus: 24 women, six months</span></div>
         <div><b>20</b><span>university students I taught in English in Vietnam</span></div>
+        <div><b>2×</b><span>year-over-year sales in a part-time sales job</span></div>
         <div><b>3</b><span>YouTube channels I started</span></div>
       </div>
     </div>
@@ -652,14 +658,15 @@ p,dd,li{text-wrap:pretty}
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2>Got an idea?<br>Let’s talk<span class="dot">.</span></h2>
-    <p class="lead">Half-baked ideas welcome. Pick a topic and we’ll get back to you sooner.</p>
+    <p class="lead">Half-baked ideas welcome. Here’s what we usually talk about. Whatever it is, one form covers it all.</p>
     <div class="body ctypes rule rv">
-      <div><span class="num">01</span><b>Brand strategy · Website · AI search marketing</b><p>Brand strategy, website and UX/UI, GEO</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BBrand%20strategy%20inquiry%5D">Email</a></div></div>
-      <div><span class="num">02</span><b>Brand collaborations · Community</b><p>Collaboration classes, brand events, customer communities</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BBrand%20collaboration%20inquiry%5D">Email</a></div></div>
-      <div><span class="num">03</span><b>Wellness programs · Corporate &amp; on-site sessions</b><p>Offsites, team events, teacher training, small-group classes</p>
-        <div class="go"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Inquiry form</a><a href="mailto:soaminglab@gmail.com?subject=%5BWellness%20program%20inquiry%5D">Email</a></div></div>
+      <div><span class="num">01</span><b>Brand strategy · Website · AI search marketing</b><p>Brand strategy, website and UX/UI, GEO</p></div>
+      <div><span class="num">02</span><b>Brand collaborations · Community</b><p>Collaboration classes, brand events, customer communities</p></div>
+      <div><span class="num">03</span><b>Wellness programs · Corporate &amp; on-site sessions</b><p>Offsites, team events, teacher training, small-group classes</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn p" href="https://docs.google.com/forms/d/e/1FAIpQLSeEiwsqxvYm-4HqE4ppL8-NGCR43aHYRpsQZkfQfisMHH9clg/viewform">Fill out the inquiry form <span aria-hidden="true">→</span></a>
+      <a class="btn" href="mailto:soaminglab@gmail.com">Send an email</a>
     </div>
     <div class="clinks">
       <a href="mailto:soaminglab@gmail.com"><small>Email</small><b>soaminglab@gmail.com</b></a>
